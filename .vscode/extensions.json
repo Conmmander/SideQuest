@@ -1,0 +1,8 @@
+{
+    "recommendations": [
+        "vishwar.mdsnippets",
+        "esbenp.prettier-vscode",
+        "dbaeumer.vscode-eslint",
+        "ms-vsliveshare.vsliveshare"
+    ]
+}

@@ -1,8 +1,9 @@
 {
 	"name": "sidequest",
 	"main": "expo-router/entry",
-	"version": "1.0.0",
+	"version": "0.1.0",
 	"scripts": {
+		"preinstall": "npx only-allow pnpm",
 		"start": "expo start",
 		"reset-project": "node ./scripts/reset-project.js",
 		"android": "expo start --android",

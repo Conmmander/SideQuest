@@ -1,8 +1,9 @@
 {
 	"name": "sidequest",
 	"main": "expo-router/entry",
-	"version": "1.0.0",
+	"version": "0.1.0",
 	"scripts": {
+		"preinstall": "npx only-allow pnpm",
 		"start": "expo start",
 		"reset-project": "node ./scripts/reset-project.js",
 		"android": "expo start --android",
@@ -14,6 +15,38 @@
 	"jest": {
 		"preset": "jest-expo"
 	},
+	"authors": [
+		{
+			"name": "Ryan Dodd",
+			"email": "rdodd@mail.bradley.edu",
+			"role": "Project Coordinator"
+		},
+		{
+			"name": "Zack Dupree",
+			"email": "zdupree@mail.bradley.edu",
+			"role": ""
+		},
+		{
+			"name": "Freddie Janowski",
+			"email": "fjanowski@mail.bradley.edu",
+			"role": ""
+		},
+		{
+			"name": "Ethan Staple",
+			"email": "estaple@mail.bradley.edu",
+			"role": ""
+		},
+		{
+			"name": "Dylan Colles",
+			"email": "dcolles@mail.bradley.edu",
+			"role": ""
+		},
+		{
+			"name": "Joseph Gross",
+			"email": "jmgross@mail.bradley.edu",
+			"role": ""
+		}
+	],
 	"dependencies": {
 		"@expo/vector-icons": "^14.0.2",
 		"@react-navigation/bottom-tabs": "^7.2.0",

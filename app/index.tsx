@@ -1,4 +1,5 @@
 import { Text, View } from "react-native";
+import Navbar from "../components/Navbar";
 
 export default function Index() {
 	return (
@@ -9,6 +10,7 @@ export default function Index() {
 				alignItems: "center",
 			}}>
 			<Text>Edit app/index.tsx to edit this screen.</Text>
+			<Navbar />
 		</View>
 	);
 }

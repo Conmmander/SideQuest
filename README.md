@@ -11,3 +11,6 @@ Ensure you have PNPM, an add on to NPM that is faster. It can be installed with
 
 Once you have PNPM, install dependencies with `pnpm install`.
 
+## Running
+
+You can run the project with `pnpm run start`.

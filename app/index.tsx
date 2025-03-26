@@ -1,5 +1,7 @@
+import React from "react";
+import Auth from "@/components/Auth";
+
 import { Text, View } from "react-native";
-import Navbar from "../components/Navbar";
 
 export default function Index() {
 	return (
@@ -9,8 +11,15 @@ export default function Index() {
 				justifyContent: "center",
 				alignItems: "center",
 			}}>
-			<Text>Edit app/index.tsx to edit this screen.</Text>
-			<Navbar />
+			<Text
+				style={{
+					fontSize: 30,
+					justifyContent: "center",
+					textAlign: "center",
+				}}>
+				Welcome to SideQuest
+			</Text>
+			<Auth />
 		</View>
 	);
 }

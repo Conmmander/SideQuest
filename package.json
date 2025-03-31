@@ -1,7 +1,7 @@
 {
 	"name": "sidequest",
 	"main": "expo-router/entry",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"scripts": {
 		"preinstall": "npx only-allow pnpm",
 		"start": "expo start",

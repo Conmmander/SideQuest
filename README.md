@@ -16,7 +16,7 @@ If you have dependency version mismatch errors, run `npx expo install`
 
 A .env file is necessary, contact Zack for this file.
 
-Because auth is implemented, you must use a development built, not Expo Go.
+Because auth is implemented, you must use a development build, not Expo Go.
 To create a development build, run `npx expo run:android --device` or `npx expo run:ios --device`
 
 After a development build has been created once, you can use `npx expo start`, however ensure it is using a development build and not Expo Go.

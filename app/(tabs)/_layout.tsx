@@ -19,20 +19,26 @@ export default function TabLayout() {
 	return (
 		<Tabs
 			screenOptions={{
-				tabBarActiveTintColor: Colors[colorScheme ?? "light"].accent,
-				headerShown: true,
+				tabBarActiveTintColor: "#505168",
+				headerShown: false,
 				tabBarButton: HapticTab,
 				tabBarBackground: TabBarBackground,
 				tabBarStyle: {
-					backgroundColor: Colors[colorScheme ?? "light"].background.primary,
+					backgroundColor: "#D9D9D9",
 					paddingTop: Platform.OS === "ios" ? 5 : 0,
 					borderColor: Colors[colorScheme ?? "light"].background.secondary,
+					position: "absolute",
+					left: 0,
+					right: 0,
+					bottom: 0,
+					borderTopLeftRadius: 20,
+					borderTopRightRadius: 20,
 				},
 			}}>
 			<Tabs.Screen
-				name="index"
+				name="archive"
 				options={{
-					title: "Home",
+					title: "Archive",
 					tabBarIcon: ({ color }) => (
 						<IconSymbol
 							size={28}
@@ -44,9 +50,23 @@ export default function TabLayout() {
 				}}
 			/>
 			<Tabs.Screen
-				name="profile"
+				name="leaderboard"
 				options={{
-					title: "Profile",
+					title: "Leaderboard",
+					tabBarIcon: ({ color }) => (
+						<IconSymbol
+							size={28}
+							name="person.fill"
+							color={color}
+							weight="bold"
+						/>
+					),
+				}}
+			/>
+			<Tabs.Screen
+				name="groups"
+				options={{
+					title: "Groups",
 					tabBarIcon: ({ color }) => (
 						<IconSymbol
 							size={28}

@@ -1,5 +1,13 @@
-import { Text } from "react-native";
+import React from "react";
+
+import { View, Text } from "react-native";
+import { useSession } from "@/context/SessionContext";
 
 export default function Archive() {
-	return <Text>Archive</Text>;
+	const { session } = useSession();
+	return (
+		<View>
+			<Text>Archive</Text>
+		</View>
+	);
 }

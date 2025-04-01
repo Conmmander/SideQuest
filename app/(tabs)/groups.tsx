@@ -1,5 +1,5 @@
 import { Text } from "react-native";
 
-export default function Profile() {
-	return <Text>Profile</Text>;
+export default function Groups() {
+	return <Text>Groups</Text>;
 }

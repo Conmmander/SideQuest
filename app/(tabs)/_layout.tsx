@@ -10,7 +10,7 @@ import { useColorScheme } from "@/hooks/useColorScheme.web";
 
 export const unstable_settings = {
 	// Ensure any route can link back to `/`
-	initialRouteName: "/(tabs)",
+	initialRouteName: "/",
 };
 
 export default function TabLayout() {
@@ -20,8 +20,9 @@ export default function TabLayout() {
 		<Tabs
 			screenOptions={{
 				tabBarActiveTintColor: "#505168",
-				headerShown: false,
+				headerShown: true,
 				tabBarButton: HapticTab,
+				tabBarShowLabel: true,
 				tabBarBackground: TabBarBackground,
 				tabBarStyle: {
 					backgroundColor: "#D9D9D9",
@@ -36,12 +37,12 @@ export default function TabLayout() {
 				},
 			}}>
 			<Tabs.Screen
-				name="archive"
+				name="home"
 				options={{
-					title: "Archive",
+					title: "Home",
 					tabBarIcon: ({ color }) => (
 						<IconSymbol
-							name="layers.fill"
+							name="house.fill"
 							size={30}
 							color="#505168"
 							weight="bold"
@@ -49,6 +50,7 @@ export default function TabLayout() {
 					),
 				}}
 			/>
+
 			<Tabs.Screen
 				name="leaderboard"
 				options={{
@@ -75,6 +77,27 @@ export default function TabLayout() {
 							weight="bold"
 						/>
 					),
+				}}
+			/>
+			<Tabs.Screen
+				name="archive"
+				options={{
+					title: "Archive",
+					tabBarIcon: ({ color }) => (
+						<IconSymbol
+							name="square.2.layers.3d.fill"
+							size={30}
+							color="#505168"
+							weight="bold"
+						/>
+					),
+				}}
+			/>
+			<Tabs.Screen
+				name="profile"
+				options={{
+					title: "Profile",
+					href: null,
 				}}
 			/>
 		</Tabs>

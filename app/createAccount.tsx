@@ -1,13 +1,6 @@
 import React, { useState } from "react";
 import Auth from "@/components/Auth";
-import {
-	Text,
-	View,
-	StyleSheet,
-	TextInput,
-	TouchableOpacity,
-	Image,
-} from "react-native";
+import { Text, View, StyleSheet, TextInput } from "react-native";
 
 export default function CreateAccountScreen() {
 	const [username, setUsername] = useState("");

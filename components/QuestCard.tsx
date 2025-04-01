@@ -1,41 +1,32 @@
 import React from "react";
 import { Text, View, StyleSheet, Image, ColorSchemeName } from "react-native";
 
-export function QuestCard(type: string) {
+export function QuestCard(type: string, name: string, description: string) {
 	if (type == "easy") {
 		return (
 			<View style={styles.questCard}>
 				<View style={styles.questHeaderEasy}>
-					<Text style={styles.questName}>QUEST NAME</Text>
+					<Text style={styles.questName}>{name.toUpperCase()}</Text>
 				</View>
-				<Text style={styles.questDescription}>
-					At 7am or earlier, begin a run totaling 4 miles at a minimum. Pace /
-					time doesn't influence quest completion
-				</Text>
+				<Text style={styles.questDescription}>{description}</Text>
 			</View>
 		);
 	} else if (type == "medium") {
 		return (
 			<View style={styles.questCard}>
 				<View style={styles.questHeaderMedium}>
-					<Text style={styles.questName}>QUEST NAME</Text>
+					<Text style={styles.questName}>{name.toUpperCase()}</Text>
 				</View>
-				<Text style={styles.questDescription}>
-					At 7am or earlier, begin a run totaling 4 miles at a minimum. Pace /
-					time doesn't influence quest completion
-				</Text>
+				<Text style={styles.questDescription}>{description}</Text>
 			</View>
 		);
 	} else if (type == "hard") {
 		return (
 			<View style={styles.questCard}>
 				<View style={styles.questHeaderHard}>
-					<Text style={styles.questName}>QUEST NAME</Text>
+					<Text style={styles.questName}>{name.toUpperCase()}</Text>
 				</View>
-				<Text style={styles.questDescription}>
-					At 7am or earlier, begin a run totaling 4 miles at a minimum. Pace /
-					time doesn't influence quest completion
-				</Text>
+				<Text style={styles.questDescription}>{description}</Text>
 			</View>
 		);
 	} else {

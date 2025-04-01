@@ -28,7 +28,7 @@ const signIn = async () => {
 				token: response.data.idToken,
 			});
 			console.log(error, data);
-			router.replace("/(tabs)");
+			router.replace("/(tabs)/home");
 		} else {
 			throw new Error("No ID Token");
 		}
@@ -44,7 +44,7 @@ export default function Auth() {
 		supabase.auth.getSession().then(({ data: { session } }) => {
 			setSession(session);
 			if (session) {
-				router.replace("/(tabs)");
+				router.replace("/(tabs)/home");
 			}
 		});
 

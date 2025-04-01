@@ -1,7 +1,5 @@
-import { AppState } from "react-native";
-import { supabase } from "@/utils/supabase";
 import { router } from "expo-router";
-import { Text, View, Button } from "react-native";
+import { View, Button } from "react-native";
 
 export default function CreateAccount() {
 	return (

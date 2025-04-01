@@ -1,8 +1,9 @@
+import { Link } from "expo-router";
 import { Text, View, Button, StyleSheet, TouchableOpacity } from "react-native";
-import { Welcome } from "@/components/Welcome";
-import { IconSymbol } from "@/components/ui/IconSymbol"; // Assuming this component exists
+import { useRouter } from "expo-router";
 
 export default function Home() {
+	const router = useRouter();
 	return (
 		<View style={styles.container}>
 			{/* Plus Button */}
@@ -29,6 +30,15 @@ export default function Home() {
 					onPress={() => {}}
 				/>
 			</View>
+
+			{/* Profile Nav Button */}
+			<Link href={"/profile"}>
+				<Button
+					title="Profile"
+					onPress={() => {
+						router.push("/(tabs)/profile");
+					}}></Button>
+			</Link>
 		</View>
 	);
 }

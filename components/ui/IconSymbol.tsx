@@ -9,6 +9,9 @@ import { OpaqueColorValue, StyleProp, ViewStyle } from "react-native";
 const MAPPING = {
 	// See MaterialIcons here: https://icons.expo.fyi
 	// See SF Symbols in the SF Symbols app on Mac.
+	//
+	// STRUCTURE OF MAPPING:
+	// "sf.symbols": "material.icons"
 	"house.fill": "home",
 	"person.fill": "person",
 	"paperplane.fill": "send",
@@ -16,7 +19,7 @@ const MAPPING = {
 	"chevron.right": "chevron-right",
 	"person.2.fill": "people",
 	"trophy.fill": "emoji-events",
-	"layers.fill": "layers",
+	"square.2.layers.3d.fill": "layers",
 	plus: "add",
 } as Partial<
 	Record<

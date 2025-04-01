@@ -14,6 +14,10 @@ const MAPPING = {
 	"paperplane.fill": "send",
 	"chevron.left.forwardslash.chevron.right": "code",
 	"chevron.right": "chevron-right",
+	"person.2.fill": "people",
+	"trophy.fill": "emoji-events",
+	"layers.fill": "layers",
+	plus: "add",
 } as Partial<
 	Record<
 		import("expo-symbols").SymbolViewProps["name"],

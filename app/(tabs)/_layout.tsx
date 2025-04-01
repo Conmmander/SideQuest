@@ -41,9 +41,9 @@ export default function TabLayout() {
 					title: "Archive",
 					tabBarIcon: ({ color }) => (
 						<IconSymbol
-							size={28}
-							name="house.fill"
-							color={color}
+							name="layers.fill"
+							size={30}
+							color="#505168"
 							weight="bold"
 						/>
 					),
@@ -55,9 +55,9 @@ export default function TabLayout() {
 					title: "Leaderboard",
 					tabBarIcon: ({ color }) => (
 						<IconSymbol
-							size={28}
-							name="person.fill"
-							color={color}
+							name="trophy.fill"
+							size={30}
+							color="#FFD700"
 							weight="bold"
 						/>
 					),
@@ -69,9 +69,9 @@ export default function TabLayout() {
 					title: "Groups",
 					tabBarIcon: ({ color }) => (
 						<IconSymbol
-							size={28}
-							name="person.fill"
-							color={color}
+							name="person.2.fill"
+							size={30}
+							color="#F44336"
 							weight="bold"
 						/>
 					),

@@ -18,18 +18,23 @@ export default function Index() {
 					fontSize: 30,
 					justifyContent: "center",
 					textAlign: "left",
+					color: "#FFFFFF",
 				}}>
 				Welcome to SideQuest
 			</Text>
+
+			{/*
 			<Text
 				style={{
 					fontSize: 20,
 					justifyContent: "center",
 					textAlign: "center",
+					color: "#FFFFFF",
 				}}>
 				Choose a Username and sign in with Google to begin your journey
 			</Text>
-			<CreateAccount />
+			*/}
+
 			<Auth />
 		</View>
 	);

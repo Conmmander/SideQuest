@@ -100,6 +100,13 @@ export default function TabLayout() {
 					href: null,
 				}}
 			/>
+			<Tabs.Screen
+				name="page"
+				options={{
+					title: "Demo",
+					href: null,
+				}}
+			/>
 		</Tabs>
 	);
 }

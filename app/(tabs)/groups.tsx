@@ -7,6 +7,7 @@ import {
 	TouchableOpacity,
 } from "react-native";
 import { IconSymbol } from "@/components/ui/IconSymbol"; // Assuming this component exists
+import { useSession } from "@/context/SessionContext";
 
 const groupsData = [
 	{ groupName: "GroupName", memberCount: 14, rank: "#2" },
@@ -37,6 +38,7 @@ const GroupItem = ({ item }: GroupItemProps) => (
 );
 
 export default function GroupsScreen() {
+	const { session } = useSession();
 	return (
 		<View style={styles.container}>
 			{/* Plus Button */}

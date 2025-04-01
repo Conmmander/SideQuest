@@ -1,8 +1,12 @@
+import React from "react";
+
 import { Link } from "expo-router";
 import { Text, View, Button, StyleSheet, TouchableOpacity } from "react-native";
 import { useRouter } from "expo-router";
+import { useSession } from "@/context/SessionContext";
 
 export default function Home() {
+	const { session } = useSession();
 	const router = useRouter();
 	return (
 		<View style={styles.container}>

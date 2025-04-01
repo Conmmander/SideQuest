@@ -1,5 +1,6 @@
 import React from "react";
 import { Text, View, StyleSheet, FlatList } from "react-native";
+import { useSession } from "@/context/SessionContext";
 
 const leaderboardData = [
 	{ rank: 1, username: "PinTheTopPlayer", score: "10000000" },
@@ -36,6 +37,7 @@ const LeaderboardItem: React.FC<LeaderboardItemProps> = ({ item }) => (
 );
 
 export default function LeaderboardScreen() {
+	const { session } = useSession();
 	return (
 		<View style={styles.container}>
 			<FlatList

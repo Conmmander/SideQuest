@@ -101,6 +101,13 @@ export default function TabLayout() {
 				}}
 			/>
 			<Tabs.Screen
+				name="onboard"
+				options={{
+					title: "Onboard",
+					href: null,
+				}}
+			/>
+			<Tabs.Screen
 				name="page"
 				options={{
 					title: "Demo",

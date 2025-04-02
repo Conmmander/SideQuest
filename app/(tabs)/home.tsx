@@ -43,6 +43,13 @@ export default function Home() {
 						router.push("/(tabs)/profile");
 					}}></Button>
 			</Link>
+			<Link href={"/onboard"}>
+				<Button
+					title="Onboard"
+					onPress={() => {
+						router.push("/(tabs)/onboard");
+					}}></Button>
+			</Link>
 		</View>
 	);
 }

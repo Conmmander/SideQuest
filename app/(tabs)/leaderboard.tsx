@@ -1,6 +1,7 @@
 import React from "react";
 import { Text, View, StyleSheet, FlatList } from "react-native";
 import { useSession } from "@/context/SessionContext";
+import { GlobalStyles } from "@/components/GlobalStyles";
 
 const leaderboardData = [
 	{ rank: 1, username: "PinTheTopPlayer", score: "10000000" },
@@ -39,7 +40,7 @@ const LeaderboardItem: React.FC<LeaderboardItemProps> = ({ item }) => (
 export default function LeaderboardScreen() {
 	const { session } = useSession();
 	return (
-		<View style={styles.container}>
+		<View style={GlobalStyles.container}>
 			<FlatList
 				data={leaderboardData}
 				renderItem={({ item }) => <LeaderboardItem item={item} />}
@@ -50,12 +51,6 @@ export default function LeaderboardScreen() {
 }
 
 const styles = StyleSheet.create({
-	container: {
-		flex: 1,
-		backgroundColor: "#505168",
-		paddingTop: 20, // Adjust for status bar if needed
-		paddingHorizontal: 15,
-	},
 	listItem: {
 		backgroundColor: "#D9D9D9",
 		borderRadius: 10,

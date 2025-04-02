@@ -8,6 +8,7 @@ import {
 } from "react-native";
 import { IconSymbol } from "@/components/ui/IconSymbol"; // Assuming this component exists
 import { useSession } from "@/context/SessionContext";
+import { GlobalStyles } from "@/components/GlobalStyles";
 
 const groupsData = [
 	{ groupName: "GroupName", memberCount: 14, rank: "#2" },
@@ -40,7 +41,7 @@ const GroupItem = ({ item }: GroupItemProps) => (
 export default function GroupsScreen() {
 	const { session } = useSession();
 	return (
-		<View style={styles.container}>
+		<View style={GlobalStyles.container}>
 			{/* Plus Button */}
 			<TouchableOpacity style={styles.plusButton}>
 				<Text style={styles.plusButtonText}>+</Text>
@@ -57,12 +58,6 @@ export default function GroupsScreen() {
 }
 
 const styles = StyleSheet.create({
-	container: {
-		flex: 1,
-		backgroundColor: "#505168",
-		paddingTop: 60, // Adjust to account for status bar
-		paddingHorizontal: 15,
-	},
 	plusButton: {
 		position: "absolute",
 		top: 20,

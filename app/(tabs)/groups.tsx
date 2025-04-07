@@ -1,25 +1,25 @@
-import React from "react";
-import {
-	Text,
-	View,
-	StyleSheet,
-	FlatList,
-	TouchableOpacity,
-} from "react-native";
+import React, { useCallback }  from "react";
+import { Text, View, StyleSheet, FlatList, TouchableOpacity } from "react-native";
 import { IconSymbol } from "@/components/ui/IconSymbol"; // Assuming this component exists
 import { useSession } from "@/context/SessionContext";
+import { useRouter } from "expo-router";
+import { useGroups } from "@/components/groupContext";
+import { useFocusEffect } from "@react-navigation/native";
 
+{ /* Static array for early demos */}
+{ /*
 const groupsData = [
-	{ groupName: "GroupName", memberCount: 14, rank: "#2" },
-	{ groupName: "GroupName", memberCount: 14, rank: "#2" },
+	{ groupName: "GroupName", memberCount: 14, rank: 2 },
+	{ groupName: "GroupName", memberCount: 14, rank: 2 },
 	// Add more group data as needed
 ];
+*/ }
 
 type GroupItemProps = {
 	item: {
 		groupName: string;
 		memberCount: number;
-		rank: string;
+		rank: number;
 	};
 };
 
@@ -32,22 +32,25 @@ const GroupItem = ({ item }: GroupItemProps) => (
 		</View>
 		<View style={styles.rankContainer}>
 			<Text style={styles.rankLabel}>Rank</Text>
-			<Text style={styles.rankNumber}>{item.rank}</Text>
+			<Text style={styles.rankNumber}>#{item.rank}</Text>
 		</View>
 	</View>
 );
 
 export default function GroupsScreen() {
 	const { session } = useSession();
+	const { groups } = useGroups();
+	const router = useRouter();
 	return (
 		<View style={styles.container}>
 			{/* Plus Button */}
-			<TouchableOpacity style={styles.plusButton}>
+			<TouchableOpacity style={styles.plusButton}
+			onPress={() => router.push("/(tabs)/newGroup")}>
 				<Text style={styles.plusButtonText}>+</Text>
 			</TouchableOpacity>
 
 			<FlatList
-				data={groupsData}
+				data={groups}
 				renderItem={({ item }) => <GroupItem item={item} />}
 				keyExtractor={(item, index) => index.toString()}
 				style={styles.list}

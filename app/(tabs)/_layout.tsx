@@ -8,6 +8,8 @@ import TabBarBackground from "@/components/ui/TabBarBackground";
 import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/useColorScheme.web";
 
+import { GroupsProvider } from "@/components/groupContext";
+
 export const unstable_settings = {
 	// Ensure any route can link back to `/`
 	initialRouteName: "/",
@@ -17,6 +19,7 @@ export default function TabLayout() {
 	const colorScheme = useColorScheme();
 
 	return (
+		<GroupsProvider>
 		<Tabs
 			screenOptions={{
 				tabBarActiveTintColor: "#505168",
@@ -101,6 +104,13 @@ export default function TabLayout() {
 				}}
 			/>
 			<Tabs.Screen
+				name="newGroup"
+				options={{
+					title: "New Group",
+					href: null,
+				}}
+			/>
+			<Tabs.Screen
 				name="page"
 				options={{
 					title: "Demo",
@@ -108,5 +118,6 @@ export default function TabLayout() {
 				}}
 			/>
 		</Tabs>
+	</GroupsProvider>
 	);
 }

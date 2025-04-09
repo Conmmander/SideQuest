@@ -25,7 +25,7 @@ export default function TabLayout() {
 				tabBarShowLabel: true,
 				tabBarBackground: TabBarBackground,
 				tabBarStyle: {
-					backgroundColor: "#D9D9D9",
+					backgroundColor: "transparent",
 					paddingTop: Platform.OS === "ios" ? 5 : 0,
 					borderColor: Colors[colorScheme ?? "light"].background.secondary,
 					position: "absolute",
@@ -48,6 +48,11 @@ export default function TabLayout() {
 							weight="bold"
 						/>
 					),
+					tabBarItemStyle: {
+						backgroundColor: "#D9D9D9",
+						borderTopLeftRadius: 10,
+						borderTopRightRadius: 10,
+					},
 				}}
 			/>
 
@@ -63,6 +68,11 @@ export default function TabLayout() {
 							weight="bold"
 						/>
 					),
+					tabBarItemStyle: {
+						backgroundColor: "#D9D9D9",
+						borderTopLeftRadius: 10,
+						borderTopRightRadius: 10,
+					},
 				}}
 			/>
 			<Tabs.Screen
@@ -77,6 +87,11 @@ export default function TabLayout() {
 							weight="bold"
 						/>
 					),
+					tabBarItemStyle: {
+						backgroundColor: "#D9D9D9",
+						borderTopLeftRadius: 10,
+						borderTopRightRadius: 10,
+					},
 				}}
 			/>
 			<Tabs.Screen
@@ -91,6 +106,11 @@ export default function TabLayout() {
 							weight="bold"
 						/>
 					),
+					tabBarItemStyle: {
+						backgroundColor: "#D9D9D9",
+						borderTopLeftRadius: 10,
+						borderTopRightRadius: 10,
+					},
 				}}
 			/>
 			<Tabs.Screen

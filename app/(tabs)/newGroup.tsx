@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
 
     cancelBar: {
         width: "110%",
-        backgroundColor: "#E53935", // Red shade
+        backgroundColor: "#FF715B", 
         paddingVertical: 15,
         alignItems: "center",
         justifyContent: "center",
@@ -115,7 +115,7 @@ const styles = StyleSheet.create({
     },
 
     createButton: {
-        backgroundColor: "#4CAF50", // Green
+        backgroundColor: "#1EA896",
         marginTop: 20,
         marginHorizontal: 15,
         paddingVertical: 14,

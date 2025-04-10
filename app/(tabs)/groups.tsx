@@ -76,16 +76,15 @@ const styles = StyleSheet.create({
 		position: "absolute",
 		top: 20,
 		left: 20,
-		backgroundColor: "#80CBC4", // Example color
-		borderRadius: 20,
+		backgroundColor: "#D9D9D9", // Example color
+		borderRadius: 10,
 		width: 40,
 		height: 40,
 		justifyContent: "center",
 		alignItems: "center",
-		zIndex: 1, // Ensure it's above the list
 	},
 	plusButtonText: {
-		color: "white",
+		color: "#505168",
 		fontSize: 24,
 		fontWeight: "bold",
 	},

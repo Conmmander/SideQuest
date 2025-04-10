@@ -20,20 +20,17 @@ export default function TabLayout() {
 		<Tabs
 			screenOptions={{
 				tabBarActiveTintColor: "#505168",
-				headerShown: true,
+				headerShown: false,
 				tabBarButton: HapticTab,
 				tabBarShowLabel: true,
 				tabBarBackground: TabBarBackground,
 				tabBarStyle: {
-					backgroundColor: "#D9D9D9",
+					backgroundColor: "#FFFFFF",
 					paddingTop: Platform.OS === "ios" ? 5 : 0,
-					borderColor: Colors[colorScheme ?? "light"].background.secondary,
 					position: "absolute",
 					left: 0,
 					right: 0,
 					bottom: 0,
-					borderTopLeftRadius: 20,
-					borderTopRightRadius: 20,
 				},
 			}}>
 			<Tabs.Screen

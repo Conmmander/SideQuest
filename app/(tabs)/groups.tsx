@@ -89,7 +89,7 @@ const styles = StyleSheet.create({
 		fontWeight: "bold",
 	},
 	list: {
-		marginTop: 10, // Adjust spacing below the plus button
+		marginTop: 60, // Adjust spacing below the plus button
 	},
 	listItem: {
 		backgroundColor: "#D9D9D9",

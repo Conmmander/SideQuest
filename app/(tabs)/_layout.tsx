@@ -20,7 +20,7 @@ export default function TabLayout() {
 		<Tabs
 			screenOptions={{
 				tabBarActiveTintColor: "#505168",
-				headerShown: true,
+				headerShown: false,
 				tabBarButton: HapticTab,
 				tabBarShowLabel: true,
 				tabBarBackground: TabBarBackground,

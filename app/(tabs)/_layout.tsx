@@ -19,40 +19,39 @@ export default function TabLayout() {
 	const colorScheme = useColorScheme();
 
 	return (
-		<GroupsProvider>
-			<Tabs
-				screenOptions={{
-					tabBarActiveTintColor: "#505168",
-					headerShown: true,
-					tabBarButton: HapticTab,
-					tabBarShowLabel: true,
-					tabBarBackground: TabBarBackground,
-					tabBarStyle: {
-						backgroundColor: "#D9D9D9",
-						paddingTop: Platform.OS === "ios" ? 5 : 0,
-						borderColor: Colors[colorScheme ?? "light"].background.secondary,
-						position: "absolute",
-						left: 0,
-						right: 0,
-						bottom: 0,
-						borderTopLeftRadius: 20,
-						borderTopRightRadius: 20,
-					},
-				}}>
-				<Tabs.Screen
-					name="home"
-					options={{
-						title: "Home",
-						tabBarIcon: ({ color }) => (
-							<IconSymbol
-								name="house.fill"
-								size={30}
-								color="#505168"
-								weight="bold"
-							/>
-						),
-					}}
-				/>
+		<Tabs
+			screenOptions={{
+				tabBarActiveTintColor: "#505168",
+				headerShown: false,
+				tabBarButton: HapticTab,
+				tabBarShowLabel: true,
+				tabBarBackground: TabBarBackground,
+				tabBarStyle: {
+					backgroundColor: "#D9D9D9",
+					paddingTop: Platform.OS === "ios" ? 5 : 0,
+					borderColor: Colors[colorScheme ?? "light"].background.secondary,
+					position: "absolute",
+					left: 0,
+					right: 0,
+					bottom: 0,
+					borderTopLeftRadius: 20,
+					borderTopRightRadius: 20,
+				},
+			}}>
+			<Tabs.Screen
+				name="home"
+				options={{
+					title: "Home",
+					tabBarIcon: ({ color }) => (
+						<IconSymbol
+							name="house.fill"
+							size={30}
+							color="#505168"
+							weight="bold"
+						/>
+					),
+				}}
+			/>
 
 				<Tabs.Screen
 					name="leaderboard"

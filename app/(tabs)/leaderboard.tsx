@@ -3,8 +3,10 @@ import { View, FlatList, ActivityIndicator, Text } from "react-native";
 import { GlobalStyles } from "@/components/GlobalStyles";
 import { leaderboardStyles } from "../../components/leaderboardStyles";
 import LeaderboardEntry from "../../components/leaderboardEntry";
-import { fetchLeaderboard } from "./leaderboardUtils";
-import type { LeaderboardEntryData } from "./leaderboardUtils";
+import {
+	LeaderboardEntryData,
+	fetchLeaderboard,
+} from "@/components/leaderboardUtils";
 import { useSession } from "@/context/SessionContext";
 
 export default function LeaderboardScreen() {

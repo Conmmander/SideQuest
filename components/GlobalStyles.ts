@@ -19,4 +19,5 @@ export const GlobalStyles = StyleSheet.create({
 		fontSize: 12,
 		color: "#FFFFFF",
 	},
+	safeAreaViewContainer: { flex: 1, backgroundColor: "#505168" },
 });

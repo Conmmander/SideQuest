@@ -9,6 +9,8 @@ import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/useColorScheme.web";
 
 import { GroupsProvider } from "@/components/groupContext";
+import { useSession } from "@/context/SessionContext";
+import { supabase } from "../../utils/supabase";
 
 export const unstable_settings = {
 	// Ensure any route can link back to `/`
@@ -17,6 +19,36 @@ export const unstable_settings = {
 
 export default function TabLayout() {
 	const colorScheme = useColorScheme();
+	const session = useSession().session;
+
+	async function fetchUserProfile() {
+		if (!session || !session?.user) {
+			console.error("No user logged in");
+			return null;
+		}
+
+		const { data, error } = await supabase
+			.from("profiles")
+			.select("*")
+			.eq("id", session?.user.id)
+			.single();
+
+		if (error) {
+			console.error("Error fetching user profile: ", error);
+			return null;
+		}
+
+		return data;
+	}
+
+	fetchUserProfile().then((profile) => {
+		if (!profile) {
+			console.error("No profile found for user");
+			return;
+		}
+
+		console.log("User profile:", profile);
+	});
 
 	return (
 		<GroupsProvider>

@@ -20,6 +20,8 @@ const MAPPING = {
 	"person.2.fill": "people",
 	"trophy.fill": "emoji-events",
 	"square.2.layers.3d.fill": "layers",
+	"dice.fill": "casino",
+	"chevron.left": "chevron-left",
 	plus: "add",
 } as Partial<
 	Record<

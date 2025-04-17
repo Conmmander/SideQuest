@@ -1,4 +1,4 @@
-import { StyleSheet } from "react-native";
+import { Platform, StyleSheet } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export const useGlobalStyles = () => {
@@ -8,12 +8,19 @@ export const useGlobalStyles = () => {
 		container: {
 			flex: 1,
 			backgroundColor: "#505168",
-			gap: 20,
 			paddingHorizontal: 20,
-			paddingTop: insets.top,
+			paddingTop: Platform.OS === "ios" ? insets.top + 15 : 20,
+			gap: 20,
+		},
+		centeredVStack: {
+			justifyContent: "center",
+			alignItems: "center",
+			gap: 10,
+			width: "100%",
 		},
 		heading: {
-			fontSize: 50,
+			fontSize: 40,
+			fontWeight: "bold",
 			color: "#FFFFFF",
 		},
 		subheading: {
@@ -23,6 +30,26 @@ export const useGlobalStyles = () => {
 		bodyText: {
 			fontSize: 22,
 			color: "#FFFFFF",
+		},
+		squareButton: {
+			backgroundColor: "#D9D9D9", // Example color
+			borderRadius: 10,
+			width: 40,
+			height: 40,
+			justifyContent: "center",
+			alignItems: "center",
+		},
+		wideButton: {
+			backgroundColor: "#D9D9D9", // Example color
+			borderRadius: 10,
+			width: "100%",
+			height: 40,
+			justifyContent: "center",
+			alignItems: "center",
+		},
+		imageBackground: {
+			width: "100%",
+			height: "100%",
 		},
 	});
 };

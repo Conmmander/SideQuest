@@ -18,6 +18,8 @@ async function getOnboardedStatus(uuid: string, router: Router) {
 		router.replace("../onboard");
 	}
 }
+import { supabase } from "@/utils/supabase";
+import { QuestCard } from "@/components/QuestCard";
 
 export default function Home() {
 	const { session } = useSession();
@@ -29,6 +31,39 @@ export default function Home() {
 		getOnboardedStatus(session?.user.id ?? "", router);
 	});
 
+	type Quest = {
+		assigned_at: string;
+		id: number;
+		quest_id: number;
+		user_id: string;
+	};
+
+	const [quest, setQuest] = React.useState<Quest | null>(null);
+
+	React.useEffect(() => {
+		const fetchQuest = async () => {
+			try {
+				const { data, error } = await supabase
+					.from("assigned_quests")
+					.select("*")
+					.eq("user_id", session?.user.id || "")
+					.single();
+
+				if (error) {
+					console.error("Error fetching quest:", error);
+				} else {
+					setQuest(data);
+				}
+			} catch (err) {
+				console.error("Unexpected error:", err);
+			}
+		};
+
+		if (session?.user) {
+			fetchQuest();
+		}
+	}, [session]);
+
 	return (
 		<View style={GlobalStyles.container}>
 			{/* Plus Button */}
@@ -37,6 +72,13 @@ export default function Home() {
 			</TouchableOpacity>
 
 			{/* Quest Card */}
+			{quest && (
+				<QuestCard
+					type="easy"
+					name={`Quest ID: ${quest.quest_id}`}
+					description={`Assigned at: ${new Date(quest.assigned_at).toLocaleString()}`}
+				/>
+			)}
 			<View style={styles.questCard}>
 				<View style={styles.questHeader}>
 					<Text style={styles.questName}>QUEST NAME</Text>
@@ -52,7 +94,26 @@ export default function Home() {
 				<Button
 					title="CERTIFY COMPLETION"
 					color="#D9D9D9" // Example color, adjust as needed
-					onPress={() => {}}
+					onPress={() => {
+						// Handle certification logic here
+						supabase
+							.from("completed_quests")
+							.insert([
+								{
+									user_id: session?.user.id,
+									quest_id: 1,
+									assigned_at: new Date().toISOString(), // Add assigned_at
+									completed_at: new Date().toISOString(), // Convert Date to string
+								},
+							])
+							.then((response) => {
+								if (response.error) {
+									console.error("Error certifying quest:", response.error);
+								} else {
+									console.log("Quest certified successfully!");
+								}
+							});
+					}}
 				/>
 			</View>
 

@@ -46,7 +46,7 @@ async function handleSubmit(
 			.from("profiles")
 			.upsert({
 				username: desiredUsername,
-				dob: inputDob,
+				dob: inputDob.toISOString(), // Convert Date to ISO string
 				onboard_status: true,
 			})
 			.eq("uuid", uuid);

@@ -10,6 +10,7 @@ export function QuestCard({
 	name: string;
 	description: string;
 }): JSX.Element | null {
+	type = type.toLowerCase();
 	if (type == "easy") {
 		return (
 			<View style={styles.questCard}>

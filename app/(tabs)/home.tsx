@@ -4,6 +4,7 @@ import { Link } from "expo-router";
 import { Text, View, Button, StyleSheet, TouchableOpacity } from "react-native";
 import { useRouter } from "expo-router";
 import { useSession } from "@/context/SessionContext";
+import { supabase } from "@/utils/supabase";
 
 export default function Home() {
 	const { session } = useSession();

@@ -1,7 +1,15 @@
 import React from "react";
 import { Text, View, StyleSheet, Image, ColorSchemeName } from "react-native";
 
-export function QuestCard(type: string, name: string, description: string) {
+export function QuestCard({
+	type,
+	name,
+	description,
+}: {
+	type: string;
+	name: string;
+	description: string;
+}): JSX.Element | null {
 	if (type == "easy") {
 		return (
 			<View style={styles.questCard}>

@@ -11,7 +11,6 @@ export const useGlobalStyles = () => {
 			gap: 20,
 			paddingHorizontal: 20,
 			paddingTop: insets.top,
-			paddingBottom: insets.bottom,
 		},
 		heading: {
 			fontSize: 50,

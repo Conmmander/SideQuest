@@ -20,6 +20,8 @@ async function getOnboardedStatus(uuid: string, router: Router) {
 }
 import { supabase } from "@/utils/supabase";
 import { QuestCard } from "@/components/QuestCard";
+import { supabase } from "@/utils/supabase";
+import { QuestCard } from "@/components/QuestCard";
 
 export default function Home() {
 	const { session } = useSession();
@@ -30,6 +32,39 @@ export default function Home() {
 		console.log(session?.user.id);
 		getOnboardedStatus(session?.user.id ?? "", router);
 	});
+
+	type Quest = {
+		assigned_at: string;
+		id: number;
+		quest_id: number;
+		user_id: string;
+	};
+
+	const [quest, setQuest] = React.useState<Quest | null>(null);
+
+	React.useEffect(() => {
+		const fetchQuest = async () => {
+			try {
+				const { data, error } = await supabase
+					.from("assigned_quests")
+					.select("*")
+					.eq("user_id", session?.user.id || "")
+					.single();
+
+				if (error) {
+					console.error("Error fetching quest:", error);
+				} else {
+					setQuest(data);
+				}
+			} catch (err) {
+				console.error("Unexpected error:", err);
+			}
+		};
+
+		if (session?.user) {
+			fetchQuest();
+		}
+	}, [session]);
 
 	type Quest = {
 		assigned_at: string;

@@ -28,15 +28,12 @@ export default function TabLayout() {
 					tabBarShowLabel: true,
 					tabBarBackground: TabBarBackground,
 					tabBarStyle: {
-						backgroundColor: "#D9D9D9",
+						backgroundColor: "#FFFFFF",
 						paddingTop: Platform.OS === "ios" ? 5 : 0,
 						borderColor: Colors[colorScheme ?? "light"].background.secondary,
-						position: "absolute",
 						left: 0,
 						right: 0,
 						bottom: 0,
-						borderTopLeftRadius: 20,
-						borderTopRightRadius: 20,
 					},
 				}}>
 				<Tabs.Screen
@@ -114,6 +111,13 @@ export default function TabLayout() {
 					name="page"
 					options={{
 						title: "Demo",
+						href: null,
+					}}
+				/>
+				<Tabs.Screen
+					name="pageTemplate"
+					options={{
+						title: "Page Template",
 						href: null,
 					}}
 				/>

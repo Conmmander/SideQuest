@@ -1,6 +1,5 @@
 import React from "react";
 import Auth from "@/components/Auth";
-import CreateAccount from "@/components/CreateAccount";
 
 import { Text, View } from "react-native";
 
@@ -22,19 +21,6 @@ export default function Index() {
 				}}>
 				Welcome to SideQuest
 			</Text>
-
-			{/*
-			<Text
-				style={{
-					fontSize: 20,
-					justifyContent: "center",
-					textAlign: "center",
-					color: "#FFFFFF",
-				}}>
-				Choose a Username and sign in with Google to begin your journey
-			</Text>
-			*/}
-
 			<Auth />
 		</View>
 	);

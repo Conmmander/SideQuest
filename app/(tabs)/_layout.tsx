@@ -9,8 +9,6 @@ import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/useColorScheme.web";
 
 import { GroupsProvider } from "@/components/groupContext";
-import { useSession } from "@/context/SessionContext";
-import { supabase } from "../../utils/supabase";
 
 export const unstable_settings = {
 	// Ensure any route can link back to `/`
@@ -19,36 +17,6 @@ export const unstable_settings = {
 
 export default function TabLayout() {
 	const colorScheme = useColorScheme();
-	const session = useSession().session;
-
-	async function fetchUserProfile() {
-		if (!session || !session?.user) {
-			console.error("No user logged in");
-			return null;
-		}
-
-		const { data, error } = await supabase
-			.from("profiles")
-			.select("*")
-			.eq("id", session?.user.id)
-			.single();
-
-		if (error) {
-			console.error("Error fetching user profile: ", error);
-			return null;
-		}
-
-		return data;
-	}
-
-	fetchUserProfile().then((profile) => {
-		if (!profile) {
-			console.error("No profile found for user");
-			return;
-		}
-
-		console.log("User profile:", profile);
-	});
 
 	return (
 		<GroupsProvider>
@@ -60,15 +28,12 @@ export default function TabLayout() {
 					tabBarShowLabel: true,
 					tabBarBackground: TabBarBackground,
 					tabBarStyle: {
-						backgroundColor: "transparent",
+						backgroundColor: "#FFFFFF",
 						paddingTop: Platform.OS === "ios" ? 5 : 0,
 						borderColor: Colors[colorScheme ?? "light"].background.secondary,
-						position: "absolute",
 						left: 0,
 						right: 0,
 						bottom: 0,
-						borderTopLeftRadius: 20,
-						borderTopRightRadius: 20,
 					},
 				}}>
 				<Tabs.Screen
@@ -83,11 +48,6 @@ export default function TabLayout() {
 								weight="bold"
 							/>
 						),
-						tabBarItemStyle: {
-							backgroundColor: "#D9D9D9",
-							borderTopLeftRadius: 10,
-							borderTopRightRadius: 10,
-						},
 					}}
 				/>
 
@@ -103,11 +63,6 @@ export default function TabLayout() {
 								weight="bold"
 							/>
 						),
-						tabBarItemStyle: {
-							backgroundColor: "#D9D9D9",
-							borderTopLeftRadius: 10,
-							borderTopRightRadius: 10,
-						},
 					}}
 				/>
 				<Tabs.Screen
@@ -122,11 +77,6 @@ export default function TabLayout() {
 								weight="bold"
 							/>
 						),
-						tabBarItemStyle: {
-							backgroundColor: "#D9D9D9",
-							borderTopLeftRadius: 10,
-							borderTopRightRadius: 10,
-						},
 					}}
 				/>
 				<Tabs.Screen
@@ -141,11 +91,6 @@ export default function TabLayout() {
 								weight="bold"
 							/>
 						),
-						tabBarItemStyle: {
-							backgroundColor: "#D9D9D9",
-							borderTopLeftRadius: 10,
-							borderTopRightRadius: 10,
-						},
 					}}
 				/>
 				<Tabs.Screen
@@ -166,6 +111,13 @@ export default function TabLayout() {
 					name="page"
 					options={{
 						title: "Demo",
+						href: null,
+					}}
+				/>
+				<Tabs.Screen
+					name="pageTemplate"
+					options={{
+						title: "Page Template",
 						href: null,
 					}}
 				/>

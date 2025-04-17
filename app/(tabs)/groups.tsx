@@ -8,7 +8,7 @@ import {
 } from "react-native";
 import { IconSymbol } from "@/components/ui/IconSymbol"; // Assuming this component exists
 import { useSession } from "@/context/SessionContext";
-import { GlobalStyles } from "@/components/GlobalStyles";
+import { useGlobalStyles } from "@/components/GlobalStyles";
 import { useRouter } from "expo-router";
 import { useGroups } from "@/components/groupContext";
 import { useFocusEffect } from "@react-navigation/native";
@@ -52,6 +52,7 @@ export default function GroupsScreen() {
 	const { session } = useSession();
 	const { groups } = useGroups();
 	const router = useRouter();
+	const GlobalStyles = useGlobalStyles();
 	return (
 		<View style={GlobalStyles.container}>
 			{/* Plus Button */}
@@ -73,9 +74,6 @@ export default function GroupsScreen() {
 
 const styles = StyleSheet.create({
 	plusButton: {
-		position: "absolute",
-		top: 20,
-		left: 20,
 		backgroundColor: "#D9D9D9", // Example color
 		borderRadius: 10,
 		width: 40,

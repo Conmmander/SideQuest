@@ -1,15 +1,36 @@
 import React from "react";
 
-import { Link } from "expo-router";
+import { useEffect } from "react";
+import { Link, Router } from "expo-router";
 import { Text, View, Button, StyleSheet, TouchableOpacity } from "react-native";
 import { useRouter } from "expo-router";
 import { useSession } from "@/context/SessionContext";
+import { useGlobalStyles } from "@/components/GlobalStyles";
+import { supabase } from "@/utils/supabase";
+
+async function getOnboardedStatus(uuid: string, router: Router) {
+	const { data, error } = await supabase
+		.from("profiles")
+		.select("onboard_status")
+		.eq("id", uuid)
+		.single();
+	if (data?.onboard_status === false) {
+		router.replace("../onboard");
+	}
+}
 
 export default function Home() {
 	const { session } = useSession();
 	const router = useRouter();
+	const GlobalStyles = useGlobalStyles();
+
+	useEffect(() => {
+		console.log(session?.user.id);
+		getOnboardedStatus(session?.user.id ?? "", router);
+	});
+
 	return (
-		<View style={styles.container}>
+		<View style={GlobalStyles.container}>
 			{/* Plus Button */}
 			<TouchableOpacity style={styles.plusButton}>
 				<Text style={styles.plusButtonText}>+</Text>
@@ -43,28 +64,12 @@ export default function Home() {
 						router.push("/(tabs)/profile");
 					}}></Button>
 			</Link>
-			<Link href={"/onboard"}>
-				<Button
-					title="Onboard"
-					onPress={() => {
-						router.push("/(tabs)/onboard");
-					}}></Button>
-			</Link>
 		</View>
 	);
 }
 
 const styles = StyleSheet.create({
-	container: {
-		flex: 1,
-		backgroundColor: "#505168",
-		paddingTop: 60, // Adjust to account for status bar
-		paddingHorizontal: 20,
-	},
 	plusButton: {
-		position: "absolute",
-		top: 20,
-		left: 20,
 		backgroundColor: "#D9D9D9", // Example color
 		borderRadius: 10,
 		width: 40,

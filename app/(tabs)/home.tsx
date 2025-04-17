@@ -2,12 +2,21 @@ import React from "react";
 
 import { useEffect } from "react";
 import { Link, Router } from "expo-router";
-import { Text, View, Button, StyleSheet, TouchableOpacity } from "react-native";
+import {
+	Text,
+	View,
+	Button,
+	StyleSheet,
+	TouchableOpacity,
+	Image,
+	ImageBackground,
+} from "react-native";
 import { useRouter } from "expo-router";
 import { useSession } from "@/context/SessionContext";
 import { useGlobalStyles } from "@/components/GlobalStyles";
 import { supabase } from "@/utils/supabase";
 import { QuestCard } from "@/components/QuestCard";
+import { IconSymbol } from "@/components/ui/IconSymbol";
 
 async function getOnboardedStatus(uuid: string, router: Router) {
 	const { data, error } = await supabase
@@ -75,132 +84,153 @@ export default function Home() {
 	}, [session]);
 
 	return (
-		<View style={GlobalStyles.container}>
-			{/* Plus Button */}
-			<TouchableOpacity
-				style={styles.plusButton}
-				onPress={async () => {
-					try {
-						const { data, error } = await supabase
-							.from("quests")
-							.select("*")
-							.eq("group", 1);
+		<ImageBackground
+			style={GlobalStyles.imageBackground}
+			source={require("@/assets/images/homeBackground.png")}>
+			<View style={[GlobalStyles.container, { backgroundColor: "" }]}>
+				<View
+					style={{
+						flexDirection: "row",
+						justifyContent: "space-between",
+						alignItems: "center",
+					}}>
+					{/* Plus Button */}
+					<TouchableOpacity
+						style={GlobalStyles.squareButton}
+						onPress={async () => {
+							try {
+								const { data, error } = await supabase
+									.from("quests")
+									.select("*")
+									.eq("group", 1);
 
-						if (error) {
-							console.error("Error fetching quest:", error);
-						} else {
-							const totalRarity = data.reduce(
-								(sum, quest) => sum + quest.rarity,
-								0,
-							);
-							const randomValue = Math.random() * totalRarity;
-							let cumulativeRarity = 0;
+								if (error) {
+									console.error("Error fetching quest:", error);
+								} else {
+									const totalRarity = data.reduce(
+										(sum, quest) => sum + quest.rarity,
+										0,
+									);
+									const randomValue = Math.random() * totalRarity;
+									let cumulativeRarity = 0;
 
-							const selectedQuest = data.find((quest) => {
-								cumulativeRarity += quest.rarity;
-								return randomValue <= cumulativeRarity;
-							});
+									const selectedQuest = data.find((quest) => {
+										cumulativeRarity += quest.rarity;
+										return randomValue <= cumulativeRarity;
+									});
 
-							if (selectedQuest) {
-								console.log("Selected Quest:", selectedQuest);
+									if (selectedQuest) {
+										console.log("Selected Quest:", selectedQuest);
+										supabase
+											.from("assigned_quests")
+											.insert([
+												{
+													quest_id: selectedQuest.id,
+													user_id: session?.user.id || "",
+													assigned_at: new Date().toISOString(),
+												},
+											])
+											.then((response) => {
+												if (response.error) {
+													console.error(
+														"Error certifying quest:",
+														response.error,
+													);
+												} else {
+													setQuest({
+														assigned_at: new Date().toISOString(),
+														id: selectedQuest.id,
+														quest_id: selectedQuest.id,
+														description: selectedQuest.description,
+														name: selectedQuest.name,
+														user_id: session?.user.id || "",
+														difficulty: selectedQuest.type,
+													});
+												}
+											});
+									} else {
+										console.error("No quest selected.");
+									}
+								}
+							} catch (err) {
+								console.error("Unexpected error:", err);
+							}
+						}}>
+						<IconSymbol
+							name="dice.fill"
+							size={30}
+							color="#505168"
+							weight="bold"
+						/>
+					</TouchableOpacity>
+
+					{/* Profile Button */}
+					<TouchableOpacity
+						onPress={() => {
+							router.push("/(tabs)/profile");
+						}}>
+						<Image
+							source={{
+								uri: session?.user.user_metadata.picture,
+							}}
+							style={{
+								width: 40,
+								height: 40,
+								borderRadius: 10,
+							}}
+						/>
+					</TouchableOpacity>
+				</View>
+
+				{/* Quest Card */}
+				{quest && (
+					<QuestCard
+						type={quest.difficulty}
+						name={quest.name}
+						description={quest.description}
+					/>
+				)}
+
+				{/* Certify Completion Button */}
+				<View style={styles.certifyButtonContainer}>
+					<TouchableOpacity
+						style={GlobalStyles.wideButton}
+						onPress={() => {
+							// Handle certification logic here
+							if (quest && quest?.id && quest?.assigned_at) {
 								supabase
-									.from("assigned_quests")
+									.from("completed_quests")
 									.insert([
 										{
-											quest_id: selectedQuest.id,
 											user_id: session?.user.id || "",
-											assigned_at: new Date().toISOString(),
+											quest_id: quest.id,
+											assigned_at: quest.assigned_at,
+											completed_at: new Date().toISOString(),
 										},
 									])
 									.then((response) => {
 										if (response.error) {
 											console.error("Error certifying quest:", response.error);
 										} else {
-											setQuest({
-												assigned_at: new Date().toISOString(),
-												id: selectedQuest.id,
-												quest_id: selectedQuest.id,
-												description: selectedQuest.description,
-												name: selectedQuest.name,
-												user_id: session?.user.id || "",
-												difficulty: selectedQuest.type,
-											});
+											console.log("Quest certified successfully!");
+											setQuest(null);
 										}
 									});
 							} else {
-								console.error("No quest selected.");
+								console.error("Quest data is incomplete.");
 							}
-						}
-					} catch (err) {
-						console.error("Unexpected error:", err);
-					}
-				}}>
-				<Text style={styles.plusButtonText}>+</Text>
-			</TouchableOpacity>
-
-			{/* Quest Card */}
-			{quest && (
-				<QuestCard
-					type={quest.difficulty}
-					name={quest.name}
-					description={quest.description}
-				/>
-			)}
-
-			{/* Certify Completion Button */}
-			<View style={styles.certifyButtonContainer}>
-				<Button
-					title="CERTIFY COMPLETION"
-					color="#D9D9D9" // Example color, adjust as needed
-					onPress={() => {
-						// Handle certification logic here
-						if (quest && quest?.id && quest?.assigned_at) {
-							supabase
-								.from("completed_quests")
-								.insert([
-									{
-										user_id: session?.user.id || "",
-										quest_id: quest.id,
-										assigned_at: quest.assigned_at,
-										completed_at: new Date().toISOString(),
-									},
-								])
-								.then((response) => {
-									if (response.error) {
-										console.error("Error certifying quest:", response.error);
-									} else {
-										console.log("Quest certified successfully!");
-										setQuest(null);
-									}
-								});
-						} else {
-							console.error("Quest data is incomplete.");
-						}
-					}}
-				/>
+						}}>
+						<Text style={[GlobalStyles.bodyText, { color: "#000000" }]}>
+							Certify Completion
+						</Text>
+					</TouchableOpacity>
+				</View>
 			</View>
-
-			{/* Profile Nav Button */}
-			<Link href={"/profile"}>
-				<Button
-					title="Profile"
-					onPress={() => {
-						router.push("/(tabs)/profile");
-					}}></Button>
-			</Link>
-		</View>
+		</ImageBackground>
 	);
 }
 
 const styles = StyleSheet.create({
-	plusButton: {
-		backgroundColor: "#D9D9D9", // Example color
-		borderRadius: 10,
-		width: 40,
-		height: 40,
-		justifyContent: "center",
-		alignItems: "center",
-	},
 	plusButtonText: {
 		color: "#505168",
 		fontSize: 24,

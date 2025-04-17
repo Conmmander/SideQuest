@@ -1,15 +1,15 @@
 import React from "react";
 
 import { useEffect } from "react";
-import { Link, Router } from "expo-router";
+import { Router } from "expo-router";
 import {
 	Text,
 	View,
-	Button,
 	StyleSheet,
 	TouchableOpacity,
 	Image,
 	ImageBackground,
+	Alert,
 } from "react-native";
 import { useRouter } from "expo-router";
 import { useSession } from "@/context/SessionContext";
@@ -17,6 +17,50 @@ import { useGlobalStyles } from "@/components/GlobalStyles";
 import { supabase } from "@/utils/supabase";
 import { QuestCard } from "@/components/QuestCard";
 import { IconSymbol } from "@/components/ui/IconSymbol";
+
+const createTwoButtonAlert = (
+	title: string,
+	subtitle: string,
+	onConfirm: () => void,
+) => {
+	Alert.alert(title, subtitle, [
+		{
+			text: "Cancel",
+			onPress: () => console.log("Cancel Pressed"),
+			style: "cancel",
+		},
+		{
+			text: "Continue",
+			style: "destructive",
+			onPress: () => {
+				console.log("Confirmed");
+				onConfirm(); // callback
+			},
+		},
+	]);
+};
+
+async function completeQuest(
+	userid: string,
+	quest_id: number,
+	assigned_at: string,
+	setQuest: Function,
+) {
+	try {
+		await supabase.from("completed_quests").insert([
+			{
+				user_id: userid,
+				quest_id: quest_id,
+				assigned_at: assigned_at,
+				completed_at: new Date().toISOString(),
+			},
+		]);
+		console.log("Quest certified successfully!");
+		setQuest(null);
+	} catch (error) {
+		console.error("Error completing quest:", error);
+	}
+}
 
 async function getOnboardedStatus(uuid: string, router: Router) {
 	const { data, error } = await supabase
@@ -198,29 +242,18 @@ export default function Home() {
 					<TouchableOpacity
 						style={GlobalStyles.wideButton}
 						onPress={() => {
-							// Handle certification logic here
-							if (quest && quest?.id && quest?.assigned_at) {
-								supabase
-									.from("completed_quests")
-									.insert([
-										{
-											user_id: session?.user.id || "",
-											quest_id: quest.id,
-											assigned_at: quest.assigned_at,
-											completed_at: new Date().toISOString(),
-										},
-									])
-									.then((response) => {
-										if (response.error) {
-											console.error("Error certifying quest:", response.error);
-										} else {
-											console.log("Quest certified successfully!");
-											setQuest(null);
-										}
-									});
-							} else {
-								console.error("Quest data is incomplete.");
-							}
+							createTwoButtonAlert(
+								"Complete Quest",
+								"This action cannot be undone, and all your friends will know if you're lying about completion.",
+								() => {
+									completeQuest(
+										session?.user.id ?? "",
+										quest?.quest_id ?? 0,
+										quest?.assigned_at ?? "",
+										setQuest,
+									);
+								},
+							);
 						}}>
 						<Text style={[GlobalStyles.bodyText, { color: "#000000" }]}>
 							Certify Completion

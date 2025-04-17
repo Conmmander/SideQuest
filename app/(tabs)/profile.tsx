@@ -46,6 +46,12 @@ export default function Profile() {
 					resetProfile(session?.user.id ?? "", router);
 				}}
 			/>
+			<Button
+				title="Tutorial"
+				onPress={() => {
+					router.replace("/tutorial");
+				}}
+			/>
 		</View>
 	);
 }

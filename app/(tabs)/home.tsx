@@ -56,10 +56,11 @@ export default function Home() {
 			try {
 				const { data, error } = await supabase
 					.from("assigned_quests")
-					.select("id, quest_id(id, name, description), user_id, assigned_at")
+					.select(
+						"id, quest_id(id, name, description, type), user_id, assigned_at",
+					)
 					.eq("user_id", session?.user.id || "")
 					.single();
-
 				if (error) {
 					console.error("Error fetching quest:", error);
 				} else {
@@ -70,7 +71,7 @@ export default function Home() {
 						name: data.quest_id.name || "",
 						user_id: data.user_id,
 						assigned_at: data.assigned_at,
-						difficulty: "unknown", // Provide a default value for difficulty
+						difficulty: data.quest_id.type,
 					});
 				}
 			} catch (err) {
@@ -188,6 +189,7 @@ export default function Home() {
 						type={quest.difficulty}
 						name={quest.name}
 						description={quest.description}
+						date={`Assigned at: ${new Date(quest.assigned_at).toLocaleString()}`}
 					/>
 				)}
 

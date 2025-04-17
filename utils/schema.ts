@@ -174,24 +174,24 @@ export type Database = {
 			profiles: {
 				Row: {
 					created_at: string;
-					dob: string;
+					dob: string | null;
 					id: string;
 					onboard_status: boolean;
-					username: string;
+					username: string | null;
 				};
 				Insert: {
 					created_at?: string;
-					dob: string;
+					dob?: string | null;
 					id?: string;
 					onboard_status?: boolean;
-					username: string;
+					username?: string | null;
 				};
 				Update: {
 					created_at?: string;
-					dob?: string;
+					dob?: string | null;
 					id?: string;
 					onboard_status?: boolean;
-					username?: string;
+					username?: string | null;
 				};
 				Relationships: [];
 			};

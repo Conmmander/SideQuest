@@ -7,6 +7,7 @@ import { useRouter } from "expo-router";
 import { useSession } from "@/context/SessionContext";
 import { useGlobalStyles } from "@/components/GlobalStyles";
 import { supabase } from "@/utils/supabase";
+import { QuestCard } from "@/components/QuestCard";
 
 async function getOnboardedStatus(uuid: string, router: Router) {
 	const { data, error } = await supabase
@@ -29,30 +30,153 @@ export default function Home() {
 		getOnboardedStatus(session?.user.id ?? "", router);
 	});
 
+	type Quest = {
+		assigned_at: string;
+		id: number;
+		quest_id: number;
+		description: string;
+		name: string;
+		user_id: string;
+		difficulty: string;
+	};
+
+	const [quest, setQuest] = React.useState<Quest | null>(null);
+
+	React.useEffect(() => {
+		const fetchQuest = async () => {
+			try {
+				const { data, error } = await supabase
+					.from("assigned_quests")
+					.select("id, quest_id(id, name, description), user_id, assigned_at")
+					.eq("user_id", session?.user.id || "")
+					.single();
+
+				if (error) {
+					console.error("Error fetching quest:", error);
+				} else {
+					setQuest({
+						id: data.id,
+						quest_id: data.quest_id.id,
+						description: data.quest_id.description || "",
+						name: data.quest_id.name || "",
+						user_id: data.user_id,
+						assigned_at: data.assigned_at,
+						difficulty: "unknown", // Provide a default value for difficulty
+					});
+				}
+			} catch (err) {
+				console.error("Unexpected error:", err);
+			}
+		};
+
+		if (session?.user) {
+			fetchQuest();
+		}
+	}, [session]);
+
 	return (
 		<View style={GlobalStyles.container}>
 			{/* Plus Button */}
-			<TouchableOpacity style={styles.plusButton}>
+			<TouchableOpacity
+				style={styles.plusButton}
+				onPress={async () => {
+					try {
+						const { data, error } = await supabase
+							.from("quests")
+							.select("*")
+							.eq("group", 1);
+
+						if (error) {
+							console.error("Error fetching quest:", error);
+						} else {
+							const totalRarity = data.reduce(
+								(sum, quest) => sum + quest.rarity,
+								0,
+							);
+							const randomValue = Math.random() * totalRarity;
+							let cumulativeRarity = 0;
+
+							const selectedQuest = data.find((quest) => {
+								cumulativeRarity += quest.rarity;
+								return randomValue <= cumulativeRarity;
+							});
+
+							if (selectedQuest) {
+								console.log("Selected Quest:", selectedQuest);
+								supabase
+									.from("assigned_quests")
+									.insert([
+										{
+											quest_id: selectedQuest.id,
+											user_id: session?.user.id || "",
+											assigned_at: new Date().toISOString(),
+										},
+									])
+									.then((response) => {
+										if (response.error) {
+											console.error("Error certifying quest:", response.error);
+										} else {
+											setQuest({
+												assigned_at: new Date().toISOString(),
+												id: selectedQuest.id,
+												quest_id: selectedQuest.id,
+												description: selectedQuest.description,
+												name: selectedQuest.name,
+												user_id: session?.user.id || "",
+												difficulty: selectedQuest.type,
+											});
+										}
+									});
+							} else {
+								console.error("No quest selected.");
+							}
+						}
+					} catch (err) {
+						console.error("Unexpected error:", err);
+					}
+				}}>
 				<Text style={styles.plusButtonText}>+</Text>
 			</TouchableOpacity>
 
 			{/* Quest Card */}
-			<View style={styles.questCard}>
-				<View style={styles.questHeader}>
-					<Text style={styles.questName}>QUEST NAME</Text>
-				</View>
-				<Text style={styles.questDescription}>
-					At 7am or earlier, begin a run totaling 4 miles at a minimum. Pace /
-					time doesn't influence quest completion
-				</Text>
-			</View>
+			{quest && (
+				<QuestCard
+					type={quest.difficulty}
+					name={quest.name}
+					description={quest.description}
+				/>
+			)}
 
 			{/* Certify Completion Button */}
 			<View style={styles.certifyButtonContainer}>
 				<Button
 					title="CERTIFY COMPLETION"
 					color="#D9D9D9" // Example color, adjust as needed
-					onPress={() => {}}
+					onPress={() => {
+						// Handle certification logic here
+						if (quest && quest?.id && quest?.assigned_at) {
+							supabase
+								.from("completed_quests")
+								.insert([
+									{
+										user_id: session?.user.id || "",
+										quest_id: quest.id,
+										assigned_at: quest.assigned_at,
+										completed_at: new Date().toISOString(),
+									},
+								])
+								.then((response) => {
+									if (response.error) {
+										console.error("Error certifying quest:", response.error);
+									} else {
+										console.log("Quest certified successfully!");
+										setQuest(null);
+									}
+								});
+						} else {
+							console.error("Quest data is incomplete.");
+						}
+					}}
 				/>
 			</View>
 

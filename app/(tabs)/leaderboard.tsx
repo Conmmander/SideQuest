@@ -1,88 +1,71 @@
-import React from "react";
-import { Text, View, StyleSheet, FlatList } from "react-native";
-import { useSession } from "@/context/SessionContext";
+import React, { useEffect, useState, useRef } from "react";
+import { View, FlatList, ActivityIndicator, SafeAreaView } from "react-native";
 import { useGlobalStyles } from "@/components/GlobalStyles";
-
-const leaderboardData = [
-	{ rank: 1, username: "PinTheTopPlayer", score: "10000000" },
-	{ rank: "#1368", username: "unavrgjoe", score: "185045" },
-	{ rank: "13678", username: "unavrgjoe", score: "185045" },
-	{ rank: "13678", username: "unavrgjoe", score: "185045" },
-	{ rank: "13678", username: "unavrgjoe", score: "185045" },
-	{ rank: "13678", username: "unavrgjoe", score: "185045" },
-	{ rank: "13678", username: "unavrgjoe", score: "185045" },
-	{ rank: "13678", username: "unavrgjoe", score: "185045" },
-	{ rank: "13678", username: "unavrgjoe", score: "185045" },
-	{ rank: "13678", username: "unavrgjoe", score: "185045" },
-	{ rank: "13678", username: "unavrgjoe", score: "185045" },
-	{ rank: "13678", username: "unavrgjoe", score: "185045" },
-];
-
-interface LeaderboardItemProps {
-	item: {
-		rank: number | string;
-		username: string;
-		score: string;
-	};
-}
-
-const LeaderboardItem: React.FC<LeaderboardItemProps> = ({ item }) => (
-	<View style={styles.listItem}>
-		<View style={styles.rankContainer}>
-			<Text style={styles.rankLabel}>Rank</Text>
-			<Text style={styles.rankNumber}>{item.rank}</Text>
-		</View>
-		<Text style={styles.username}>{item.username}</Text>
-		<Text style={styles.score}>{item.score}</Text>
-	</View>
-);
+import { leaderboardStyles } from "@/components/leaderboardStyles";
+import LeaderboardEntry from "@/components/leaderboardEntry";
+import { fetchLeaderboard } from "./leaderboardUtils";
+import { loadFonts } from "@/components/font";
+import type { LeaderboardEntryData } from "./leaderboardUtils";
+import { useSession } from "@/context/SessionContext";
 
 export default function LeaderboardScreen() {
 	const { session } = useSession();
-	const GlobalStyles = useGlobalStyles();
+	const global = useGlobalStyles();
+	const [data, setData] = useState<LeaderboardEntryData[]>([]);
+	const [loading, setLoading] = useState(true);
+	const listRef = useRef<FlatList<LeaderboardEntryData>>(null);
+
+	useEffect(() => {
+		const load = async () => {
+			if (!session) return;
+			const result = await fetchLeaderboard(session);
+			setData(result);
+			setLoading(false);
+
+			// scroll to current user's entry once data is ready
+			const userIndex = result.findIndex(
+				(entry) => entry.user_id === session.user.id,
+			);
+			if (userIndex !== -1 && listRef.current) {
+				// Timeout lets the list render before scrolling
+				setTimeout(() => {
+					listRef.current?.scrollToIndex({ index: userIndex, animated: true });
+				}, 100);
+			}
+		};
+
+		load();
+	}, [session]);
+
+	if (loading) {
+		return (
+			<SafeAreaView style={global.container}>
+				<ActivityIndicator size="large" color="#FFFFFF" />
+			</SafeAreaView>
+		);
+	}
+
 	return (
-		<View style={GlobalStyles.container}>
+		<SafeAreaView style={global.container}>
 			<FlatList
-				data={leaderboardData}
-				renderItem={({ item }) => <LeaderboardItem item={item} />}
-				keyExtractor={(item, index) => index.toString()}
+				ref={listRef}
+				data={data}
+				keyExtractor={(item) => item.user_id}
+				renderItem={({ item, index }) => (
+					<LeaderboardEntry
+						rank={item.rank}
+						username={item.username}
+						score={item.totalScore.toString()}
+						isTopPlayer={index === 0}
+					/>
+				)}
+				getItemLayout={(_, index) => ({
+					length: 70,
+					offset: 70 * index,
+					index,
+				})}
+				initialNumToRender={20}
 			/>
-		</View>
+		</SafeAreaView>
 	);
 }
-
-const styles = StyleSheet.create({
-	listItem: {
-		backgroundColor: "#D9D9D9",
-		borderRadius: 10,
-		paddingVertical: 15,
-		paddingHorizontal: 20,
-		marginBottom: 10,
-		flexDirection: "row",
-		alignItems: "center",
-		justifyContent: "space-between",
-	},
-	rankContainer: {
-		alignItems: "flex-start",
-	},
-	rankLabel: {
-		fontSize: 12,
-		color: "#777",
-	},
-	rankNumber: {
-		fontSize: 18,
-		fontWeight: "bold",
-		color: "#333",
-	},
-	username: {
-		fontSize: 16,
-		color: "#333",
-		flex: 1,
-		textAlign: "center",
-	},
-	score: {
-		fontSize: 16,
-		color: "#333",
-		fontWeight: "bold",
-	},
-});

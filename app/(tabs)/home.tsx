@@ -40,10 +40,63 @@ const createTwoButtonAlert = (
 	]);
 };
 
+async function rollQuest(userid: string, setQuest: Function) {
+	try {
+		const { data, error } = await supabase
+			.from("quests")
+			.select("*")
+			.eq("group", 1);
+
+		if (error) {
+			console.error("Error fetching quest:", error);
+		} else {
+			const totalRarity = data.reduce((sum, quest) => sum + quest.rarity, 0);
+			const randomValue = Math.random() * totalRarity;
+			let cumulativeRarity = 0;
+
+			const selectedQuest = data.find((quest) => {
+				cumulativeRarity += quest.rarity;
+				return randomValue <= cumulativeRarity;
+			});
+
+			if (selectedQuest) {
+				console.log("Selected Quest:", selectedQuest);
+				try {
+					const { data, error } = await supabase
+						.from("assigned_quests")
+						.insert([
+							{
+								quest_id: selectedQuest.id,
+								user_id: userid,
+								assigned_at: new Date().toISOString(),
+							},
+						]);
+					setQuest({
+						assigned_at: new Date().toISOString(),
+						id: selectedQuest.id,
+						quest_id: selectedQuest.id,
+						description: selectedQuest.description,
+						name: selectedQuest.name,
+						user_id: userid,
+						difficulty: selectedQuest.type,
+					});
+				} catch (error) {
+					console.error("Error inserting quest:", error);
+				}
+			} else {
+				console.error("No quest selected.");
+			}
+		}
+	} catch (err) {
+		console.error("Unexpected error:", err);
+	}
+}
+
 async function completeQuest(
 	userid: string,
 	quest_id: number,
 	assigned_at: string,
+	id: number,
 	setQuest: Function,
 ) {
 	try {
@@ -55,8 +108,9 @@ async function completeQuest(
 				completed_at: new Date().toISOString(),
 			},
 		]);
+		await supabase.from("assigned_quests").delete().eq("id", id);
 		console.log("Quest certified successfully!");
-		setQuest(null);
+		rollQuest(userid, setQuest);
 	} catch (error) {
 		console.error("Error completing quest:", error);
 	}
@@ -73,6 +127,16 @@ async function getOnboardedStatus(uuid: string, router: Router) {
 	}
 }
 
+type Quest = {
+	assigned_at: string;
+	id: number;
+	quest_id: number;
+	description: string;
+	name: string;
+	user_id: string;
+	difficulty: string;
+};
+
 export default function Home() {
 	const { session } = useSession();
 	const router = useRouter();
@@ -82,16 +146,6 @@ export default function Home() {
 		console.log(session?.user.id);
 		getOnboardedStatus(session?.user.id ?? "", router);
 	});
-
-	type Quest = {
-		assigned_at: string;
-		id: number;
-		quest_id: number;
-		description: string;
-		name: string;
-		user_id: string;
-		difficulty: string;
-	};
 
 	const [quest, setQuest] = React.useState<Quest | null>(null);
 
@@ -106,6 +160,7 @@ export default function Home() {
 					.eq("user_id", session?.user.id || "")
 					.single();
 				if (error) {
+					setQuest(null);
 					console.error("Error fetching quest:", error);
 				} else {
 					setQuest({
@@ -143,63 +198,13 @@ export default function Home() {
 					<TouchableOpacity
 						style={GlobalStyles.squareButton}
 						onPress={async () => {
-							try {
-								const { data, error } = await supabase
-									.from("quests")
-									.select("*")
-									.eq("group", 1);
-
-								if (error) {
-									console.error("Error fetching quest:", error);
-								} else {
-									const totalRarity = data.reduce(
-										(sum, quest) => sum + quest.rarity,
-										0,
-									);
-									const randomValue = Math.random() * totalRarity;
-									let cumulativeRarity = 0;
-
-									const selectedQuest = data.find((quest) => {
-										cumulativeRarity += quest.rarity;
-										return randomValue <= cumulativeRarity;
-									});
-
-									if (selectedQuest) {
-										console.log("Selected Quest:", selectedQuest);
-										supabase
-											.from("assigned_quests")
-											.insert([
-												{
-													quest_id: selectedQuest.id,
-													user_id: session?.user.id || "",
-													assigned_at: new Date().toISOString(),
-												},
-											])
-											.then((response) => {
-												if (response.error) {
-													console.error(
-														"Error certifying quest:",
-														response.error,
-													);
-												} else {
-													setQuest({
-														assigned_at: new Date().toISOString(),
-														id: selectedQuest.id,
-														quest_id: selectedQuest.id,
-														description: selectedQuest.description,
-														name: selectedQuest.name,
-														user_id: session?.user.id || "",
-														difficulty: selectedQuest.type,
-													});
-												}
-											});
-									} else {
-										console.error("No quest selected.");
-									}
-								}
-							} catch (err) {
-								console.error("Unexpected error:", err);
-							}
+							createTwoButtonAlert(
+								"Reroll Quest",
+								"This action cannot be undone. Are you use you want to reroll?",
+								() => {
+									rollQuest(session?.user.id ?? "", setQuest);
+								},
+							);
 						}}>
 						<IconSymbol
 							name="dice.fill"
@@ -250,6 +255,7 @@ export default function Home() {
 										session?.user.id ?? "",
 										quest?.quest_id ?? 0,
 										quest?.assigned_at ?? "",
+										quest?.id,
 										setQuest,
 									);
 								},

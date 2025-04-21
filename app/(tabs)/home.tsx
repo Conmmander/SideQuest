@@ -255,7 +255,7 @@ export default function Home() {
 										session?.user.id ?? "",
 										quest?.quest_id ?? 0,
 										quest?.assigned_at ?? "",
-										quest?.id,
+										quest?.id ?? 0,
 										setQuest,
 									);
 								},

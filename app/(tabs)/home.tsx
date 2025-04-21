@@ -62,15 +62,42 @@ async function rollQuest(userid: string, setQuest: Function) {
 			if (selectedQuest) {
 				console.log("Selected Quest:", selectedQuest);
 				try {
-					const { data, error } = await supabase
+					// Check if a quest is already assigned from organization 1
+					const { data: existingQuest, error: fetchError } = await supabase
 						.from("assigned_quests")
-						.insert([
+						.select("*")
+						.eq("user_id", userid)
+						.eq("organization_id", 1)
+						.single();
+
+					if (fetchError && fetchError.code !== "PGRST116") {
+						// Ignore "No rows found" error
+						console.error("Error checking existing quest:", fetchError);
+						return;
+					}
+
+					if (existingQuest) {
+						// Replace the existing quest
+						await supabase
+							.from("assigned_quests")
+							.update({
+								quest_id: selectedQuest.id,
+								assigned_at: new Date().toISOString(),
+							})
+							.eq("id", existingQuest.id);
+					} else {
+						// Add a new quest
+						await supabase.from("assigned_quests").insert([
 							{
 								quest_id: selectedQuest.id,
 								user_id: userid,
 								assigned_at: new Date().toISOString(),
+								organization_id: 1,
 							},
 						]);
+					}
+
+					// Update the state with the new quest
 					setQuest({
 						assigned_at: new Date().toISOString(),
 						id: selectedQuest.id,
@@ -81,7 +108,7 @@ async function rollQuest(userid: string, setQuest: Function) {
 						difficulty: selectedQuest.type,
 					});
 				} catch (error) {
-					console.error("Error inserting quest:", error);
+					console.error("Error handling quest assignment:", error);
 				}
 			} else {
 				console.error("No quest selected.");

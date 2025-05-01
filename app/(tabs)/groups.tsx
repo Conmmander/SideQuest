@@ -5,8 +5,6 @@ import {
 	StyleSheet,
 	FlatList,
 	TouchableOpacity,
-	Modal,
-	Pressable,
 	Alert,
 } from "react-native";
 import { IconSymbol } from "@/components/ui/IconSymbol";
@@ -14,6 +12,7 @@ import { useGroups, Group } from "@/components/groupContext";
 import { useRouter } from "expo-router";
 import { useFocusEffect } from "@react-navigation/native";
 import { useGlobalStyles } from "@/components/GlobalStyles";
+import { useSession } from "@/context/SessionContext";
 
 const createTwoButtonAlert = (
 	title: string,
@@ -68,6 +67,7 @@ const GroupItem = ({
 );
 
 export default function GroupsScreen() {
+	const { session } = useSession();
 	const { groups, loadGroups, removeGroup } = useGroups();
 	const router = useRouter();
 	const globalStyles = useGlobalStyles();
@@ -97,7 +97,7 @@ export default function GroupsScreen() {
 			</TouchableOpacity>
 
 			<FlatList<Group>
-				data={groups}
+				data={groups.filter((group) => group.ownerId === session?.user.id)}
 				keyExtractor={(g) => g.id.toString()}
 				renderItem={({ item }) => (
 					<GroupItem

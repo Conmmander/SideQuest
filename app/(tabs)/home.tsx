@@ -65,9 +65,9 @@ async function rollQuest(userid: string, setQuest: Function) {
 					// Check if a quest is already assigned from organization 1
 					const { data: existingQuest, error: fetchError } = await supabase
 						.from("assigned_quests")
-						.select("*")
+						.select("*, quest_id(group)")
 						.eq("user_id", userid)
-						.eq("organization_id", 1)
+						.eq("quest_id.group", 1)
 						.single();
 
 					if (fetchError && fetchError.code !== "PGRST116") {
@@ -92,7 +92,6 @@ async function rollQuest(userid: string, setQuest: Function) {
 								quest_id: selectedQuest.id,
 								user_id: userid,
 								assigned_at: new Date().toISOString(),
-								organization_id: 1,
 							},
 						]);
 					}
@@ -170,7 +169,6 @@ export default function Home() {
 	const GlobalStyles = useGlobalStyles();
 
 	useEffect(() => {
-		console.log(session?.user.id);
 		getOnboardedStatus(session?.user.id ?? "", router);
 	});
 
@@ -186,18 +184,19 @@ export default function Home() {
 					)
 					.eq("user_id", session?.user.id || "")
 					.single();
-				if (error) {
-					setQuest(null);
-					console.error("Error fetching quest:", error);
+
+				if ((error && error.code !== "PGRST116") || data === null) {
+					rollQuest(session?.user.id ?? "", setQuest);
+					return;
 				} else {
 					setQuest({
 						id: data.id,
 						quest_id: data.quest_id.id,
-						description: data.quest_id.description || "",
-						name: data.quest_id.name || "",
+						description: data.quest_id.description,
+						name: data.quest_id.name,
 						user_id: data.user_id,
 						assigned_at: data.assigned_at,
-						difficulty: data.quest_id.type,
+						difficulty: data.quest_id?.type,
 					});
 				}
 			} catch (err) {

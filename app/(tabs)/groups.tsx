@@ -1,10 +1,41 @@
 import React, { useCallback, useState } from "react";
-import { Text, View, StyleSheet, FlatList, TouchableOpacity, Modal, Pressable } from "react-native";
+import {
+	Text,
+	View,
+	StyleSheet,
+	FlatList,
+	TouchableOpacity,
+	Modal,
+	Pressable,
+	Alert,
+} from "react-native";
 import { IconSymbol } from "@/components/ui/IconSymbol";
 import { useGroups, Group } from "@/components/groupContext";
 import { useRouter } from "expo-router";
 import { useFocusEffect } from "@react-navigation/native";
 import { useGlobalStyles } from "@/components/GlobalStyles";
+
+const createTwoButtonAlert = (
+	title: string,
+	subtitle: string,
+	onConfirm: () => void,
+) => {
+	Alert.alert(title, subtitle, [
+		{
+			text: "Cancel",
+			onPress: () => console.log("Cancel Pressed"),
+			style: "cancel",
+		},
+		{
+			text: "Continue",
+			style: "destructive",
+			onPress: () => {
+				console.log("Confirmed");
+				onConfirm(); // callback
+			},
+		},
+	]);
+};
 
 const GroupItem = ({
 	item,
@@ -14,107 +45,87 @@ const GroupItem = ({
 	onPressRemove: (id: number) => void;
 }) => (
 	<View style={styles.listItem}>
-    	<TouchableOpacity
-      		onPress={() => onPressRemove(item.id)}
-      		style={styles.removeButton}>
-      		<Text style={styles.removeButtonText}>×</Text>
-    	</TouchableOpacity>
+		<TouchableOpacity
+			onPress={() => onPressRemove(item.id)}
+			style={styles.removeButton}>
+			<Text style={styles.removeButtonText}>×</Text>
+		</TouchableOpacity>
 
-    	<View style={styles.middleSection}>
-      		<Text style={styles.groupName}>{item.name}</Text>
-   		</View>
+		<View style={styles.middleSection}>
+			<Text style={styles.groupName}>{item.name}</Text>
+		</View>
 
-    	<View style={styles.memberInfo}>
-      		<IconSymbol name="person.fill" size={20} weight="bold" color="#9C27B0"/>
-      		<Text style={styles.memberCount}>0</Text>
-    	</View>
+		<View style={styles.memberInfo}>
+			<IconSymbol name="person.fill" size={20} weight="bold" color="#9C27B0" />
+			<Text style={styles.memberCount}>0</Text>
+		</View>
 
-    	<View style={styles.rankContainer}>
-      		<Text style={styles.rankLabel}>Rank</Text>
-      		<Text style={styles.rankNumber}>#–</Text>
-   		</View>
-  	</View>
+		<View style={styles.rankContainer}>
+			<Text style={styles.rankLabel}>Rank</Text>
+			<Text style={styles.rankNumber}>#–</Text>
+		</View>
+	</View>
 );
 
 export default function GroupsScreen() {
 	const { groups, loadGroups, removeGroup } = useGroups();
-  	const router = useRouter();
-  	const globalStyles = useGlobalStyles();
+	const router = useRouter();
+	const globalStyles = useGlobalStyles();
 
-  	const [modalVisible, setModalVisible] = useState(false);
-  	const [groupToRemove, setGroupToRemove] = useState<number | null>(null);
+	const [groupToRemove, setGroupToRemove] = useState<number | null>(null);
 
-  	useFocusEffect(
-    useCallback(() => {
-    	loadGroups();
-    }, [loadGroups])
-  	);
+	useFocusEffect(
+		useCallback(() => {
+			loadGroups();
+		}, [loadGroups]),
+	);
 
-  	const handleRemoveGroup = async () => {
-    	if (groupToRemove != null) {
-    		await removeGroup(groupToRemove);
-      		setModalVisible(false);
-     		setGroupToRemove(null);
-    	}
-  	};
+	const handleRemoveGroup = async () => {
+		if (groupToRemove != null) {
+			await removeGroup(groupToRemove);
+			setGroupToRemove(null);
+		}
+	};
 
 	return (
-    	<View style={globalStyles.container}>
-      		{/* + button */}
-      		<TouchableOpacity
-        		style={styles.plusButton}
-        		onPress={() => router.push("/(tabs)/newGroup")}>
-        		<Text style={styles.plusButtonText}>+</Text>
-      		</TouchableOpacity>
+		<View style={globalStyles.container}>
+			{/* + button */}
+			<TouchableOpacity
+				style={styles.plusButton}
+				onPress={() => router.push("/(tabs)/newGroup")}>
+				<Text style={styles.plusButtonText}>+</Text>
+			</TouchableOpacity>
 
-      		<FlatList<Group>
-        		data={groups}
-        		keyExtractor={(g) => g.id.toString()}
-        		renderItem={({ item }) => (
-          			<GroupItem
-            			item={item}
-            			onPressRemove={(id) => {
-              				setGroupToRemove(id);
-              				setModalVisible(true);
-            			}}
+			<FlatList<Group>
+				data={groups}
+				keyExtractor={(g) => g.id.toString()}
+				renderItem={({ item }) => (
+					<GroupItem
+						item={item}
+						onPressRemove={(id) => {
+							createTwoButtonAlert(
+								"Leave Group",
+								"This action cannot be undone. If you own the group it will transfer ownership to the next member. Are you sure you want to leave?",
+								() => {
+									setGroupToRemove(id);
+									handleRemoveGroup();
+								},
+							);
+						}}
 					/>
-        		)}
-        		style={styles.list}
-      		/>
-
-      		<Modal
-        		animationType="fade"
-        		transparent
-        		visible={modalVisible}
-       			onRequestClose={() => setModalVisible(false)}>
-        			<View style={styles.modalOverlay}>
-          				<View style={styles.modalContent}>
-            				<Text style={styles.modalText}>Do you want to leave the group?</Text>
-            <View style={styles.modalButtons}>
-              <Pressable style={styles.modalYesButton} onPress={handleRemoveGroup}>
-                <Text style={styles.modalButtonText}>Yes</Text>
-              </Pressable>
-              <Pressable
-                style={styles.modalNoButton}
-                onPress={() => setModalVisible(false)}
-              >
-                <Text style={styles.modalButtonText}>No</Text>
-              </Pressable>
-            </View>
-          </View>
-        </View>
-      </Modal>
-    </View>
-  );
+				)}
+				style={styles.list}
+			/>
+		</View>
+	);
 }
-
 
 const styles = StyleSheet.create({
 	plusButton: {
 		position: "absolute",
 		top: 20,
 		left: 20,
-		backgroundColor: "#D9D9D9", 
+		backgroundColor: "#D9D9D9",
 		borderRadius: 10,
 		width: 40,
 		height: 40,
@@ -127,7 +138,7 @@ const styles = StyleSheet.create({
 		fontWeight: "bold",
 	},
 	list: {
-		marginTop: 60, 
+		marginTop: 60,
 	},
 	listItem: {
 		backgroundColor: "#D9D9D9",
@@ -147,7 +158,7 @@ const styles = StyleSheet.create({
 		width: 30,
 		alignItems: "center",
 		justifyContent: "center",
-	},	
+	},
 	middleSection: {
 		flex: 1,
 		justifyContent: "center",
@@ -185,50 +196,6 @@ const styles = StyleSheet.create({
 	removeButtonText: {
 		color: "#FF715B",
 		fontSize: 30,
-		fontWeight: "bold",
-	},
-	modalOverlay: {
-		flex: 1,
-		justifyContent: "center",
-		alignItems: "center",
-		backgroundColor: "#00000080",
-	},
-	modalContent: {
-		backgroundColor: "#fff",
-		borderRadius: 10,
-		padding: 20,
-		width: "80%",
-		alignItems: "center",
-	},
-	modalText: {
-		fontSize: 18,
-		marginBottom: 20,
-		textAlign: "center",
-	},
-	modalButtons: {
-		flexDirection: "row",
-		justifyContent: "space-between",
-		width: "100%",
-	},
-	modalNoButton: {
-		flex: 1,
-		marginHorizontal: 10,
-		paddingVertical: 10,
-		backgroundColor: "#D9D9D9",
-		borderRadius: 5,
-		alignItems: "center",
-	},
-	modalYesButton: {
-		flex: 1,
-		marginHorizontal: 10,
-		paddingVertical: 10,
-		backgroundColor: "#FF715B",
-		borderRadius: 5,
-		alignItems: "center",
-	},
-	modalButtonText: {
-		fontSize: 16,
-		color: "#333",
 		fontWeight: "bold",
 	},
 });

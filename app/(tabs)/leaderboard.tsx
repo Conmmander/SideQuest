@@ -1,11 +1,9 @@
 import React, { useEffect, useState, useRef } from "react";
-import { View, FlatList, ActivityIndicator, SafeAreaView } from "react-native";
+import { FlatList, ActivityIndicator, SafeAreaView } from "react-native";
 import { useGlobalStyles } from "@/components/GlobalStyles";
-import { leaderboardStyles } from "@/components/leaderboardStyles";
 import LeaderboardEntry from "@/components/leaderboardEntry";
-import { fetchLeaderboard } from "./leaderboardUtils";
-import { loadFonts } from "@/components/font";
-import type { LeaderboardEntryData } from "./leaderboardUtils";
+import { fetchLeaderboard } from "../../utils/leaderboardUtils";
+import type { LeaderboardEntryData } from "../../utils/leaderboardUtils";
 import { useSession } from "@/context/SessionContext";
 
 export default function LeaderboardScreen() {

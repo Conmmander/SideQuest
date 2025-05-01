@@ -24,7 +24,7 @@ export default function LeaderboardEntry({
 			<View style={leaderboardStyles.entryContainer}>
 				<View style={leaderboardStyles.rankContainer}>
 					<View style={leaderboardStyles.rankTextContainer}>
-						<Text style={leaderboardStyles.rankLabel}>RANK</Text>
+						<Text style={[leaderboardStyles.rankLabel]}>RANK</Text>
 					</View>
 					<View style={leaderboardStyles.rankNumberContainer}>
 						<Text style={leaderboardStyles.rankNumber}>{rank}</Text>

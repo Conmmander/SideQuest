@@ -1,71 +1,119 @@
-import React, { useCallback } from "react";
+import React, { useCallback, useState } from "react";
 import {
 	Text,
 	View,
 	StyleSheet,
 	FlatList,
 	TouchableOpacity,
+	Alert,
 } from "react-native";
-import { IconSymbol } from "@/components/ui/IconSymbol"; // Assuming this component exists
-import { useSession } from "@/context/SessionContext";
-import { useGlobalStyles } from "@/components/GlobalStyles";
+import { IconSymbol } from "@/components/ui/IconSymbol";
+import { useGroups, Group } from "@/components/groupContext";
 import { useRouter } from "expo-router";
-import { useGroups } from "@/components/groupContext";
 import { useFocusEffect } from "@react-navigation/native";
+import { useGlobalStyles } from "@/components/GlobalStyles";
+import { useSession } from "@/context/SessionContext";
 
-{
-	/* Static array for early demos */
-}
-{
-	/*
-const groupsData = [
-	{ groupName: "GroupName", memberCount: 14, rank: 2 },
-	{ groupName: "GroupName", memberCount: 14, rank: 2 },
-	// Add more group data as needed
-];
-*/
-}
-
-type GroupItemProps = {
-	item: {
-		groupName: string;
-		memberCount: number;
-		rank: number;
-	};
+const createTwoButtonAlert = (
+	title: string,
+	subtitle: string,
+	onConfirm: () => void,
+) => {
+	Alert.alert(title, subtitle, [
+		{
+			text: "Cancel",
+			onPress: () => console.log("Cancel Pressed"),
+			style: "cancel",
+		},
+		{
+			text: "Continue",
+			style: "destructive",
+			onPress: () => {
+				console.log("Confirmed");
+				onConfirm(); // callback
+			},
+		},
+	]);
 };
 
-const GroupItem = ({ item }: GroupItemProps) => (
+const GroupItem = ({
+	item,
+	onPressRemove,
+}: {
+	item: Group;
+	onPressRemove: (id: number) => void;
+}) => (
 	<View style={styles.listItem}>
-		<Text style={styles.groupName}>{item.groupName}</Text>
-		<View style={styles.memberInfo}>
-			<IconSymbol name="person.fill" size={20} color="#9C27B0" weight="bold" />
-			<Text style={styles.memberCount}>{item.memberCount}</Text>
+		<TouchableOpacity
+			onPress={() => onPressRemove(item.id)}
+			style={styles.removeButton}>
+			<Text style={styles.removeButtonText}>×</Text>
+		</TouchableOpacity>
+
+		<View style={styles.middleSection}>
+			<Text style={styles.groupName}>{item.name}</Text>
 		</View>
+
+		<View style={styles.memberInfo}>
+			<IconSymbol name="person.fill" size={20} weight="bold" color="#9C27B0" />
+			<Text style={styles.memberCount}>0</Text>
+		</View>
+
 		<View style={styles.rankContainer}>
 			<Text style={styles.rankLabel}>Rank</Text>
-			<Text style={styles.rankNumber}>#{item.rank}</Text>
+			<Text style={styles.rankNumber}>#–</Text>
 		</View>
 	</View>
 );
 
 export default function GroupsScreen() {
 	const { session } = useSession();
-	const { groups } = useGroups();
+	const { groups, loadGroups, removeGroup } = useGroups();
 	const router = useRouter();
-	const GlobalStyles = useGlobalStyles();
+	const globalStyles = useGlobalStyles();
+
+	const [groupToRemove, setGroupToRemove] = useState<number | null>(null);
+
+	useFocusEffect(
+		useCallback(() => {
+			loadGroups();
+		}, [loadGroups]),
+	);
+
+	const handleRemoveGroup = async () => {
+		if (groupToRemove != null) {
+			await removeGroup(groupToRemove);
+			setGroupToRemove(null);
+		}
+	};
+
 	return (
-		<View style={GlobalStyles.container}>
-			{/* Plus Button */}
+		<View style={globalStyles.container}>
+			{/* + button */}
 			<TouchableOpacity
 				style={styles.plusButton}
 				onPress={() => router.push("/(tabs)/newGroup")}>
 				<Text style={styles.plusButtonText}>+</Text>
 			</TouchableOpacity>
 
-			<FlatList
-				data={groups}
-				renderItem={({ item }) => <GroupItem item={item} />}
-				keyExtractor={(item, index) => index.toString()}
+			<FlatList<Group>
+				data={groups.filter((group) => group.ownerId === session?.user.id)}
+				keyExtractor={(g) => g.id.toString()}
+				renderItem={({ item }) => (
+					<GroupItem
+						item={item}
+						onPressRemove={(id) => {
+							createTwoButtonAlert(
+								"Leave Group",
+								"This action cannot be undone. If you own the group it will transfer ownership to the next member. Are you sure you want to leave?",
+								() => {
+									setGroupToRemove(id);
+									handleRemoveGroup();
+								},
+							);
+						}}
+					/>
+				)}
 				style={styles.list}
 			/>
 		</View>
@@ -74,7 +122,10 @@ export default function GroupsScreen() {
 
 const styles = StyleSheet.create({
 	plusButton: {
-		backgroundColor: "#D9D9D9", // Example color
+		position: "absolute",
+		top: 20,
+		left: 20,
+		backgroundColor: "#D9D9D9",
 		borderRadius: 10,
 		width: 40,
 		height: 40,
@@ -87,23 +138,30 @@ const styles = StyleSheet.create({
 		fontWeight: "bold",
 	},
 	list: {
-		marginTop: 60, // Adjust spacing below the plus button
+		marginTop: 60,
 	},
 	listItem: {
 		backgroundColor: "#D9D9D9",
 		borderRadius: 10,
-		paddingVertical: 15,
-		paddingHorizontal: 20,
+		paddingVertical: 10,
+		paddingHorizontal: 10,
 		marginBottom: 10,
 		flexDirection: "row",
 		alignItems: "center",
-		justifyContent: "space-between",
 	},
 	groupName: {
 		fontSize: 18,
 		fontWeight: "bold",
 		color: "#333",
+	},
+	leftSection: {
+		width: 30,
+		alignItems: "center",
+		justifyContent: "center",
+	},
+	middleSection: {
 		flex: 1,
+		justifyContent: "center",
 	},
 	memberInfo: {
 		flexDirection: "row",
@@ -128,5 +186,16 @@ const styles = StyleSheet.create({
 		fontWeight: "bold",
 		color: "#333",
 		textAlign: "right",
+	},
+	removeButton: {
+		width: 20,
+		height: 40,
+		alignItems: "center",
+		justifyContent: "center",
+	},
+	removeButtonText: {
+		color: "#FF715B",
+		fontSize: 30,
+		fontWeight: "bold",
 	},
 });

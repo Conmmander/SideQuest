@@ -1,12 +1,18 @@
 import React, { useEffect, useState } from "react";
 
-import { Button, ImageBackground, TouchableOpacity, View } from "react-native";
+import {
+	Text,
+	Alert,
+	Image,
+	ImageBackground,
+	TouchableOpacity,
+	View,
+} from "react-native";
 import { supabase } from "@/utils/supabase";
 import { useRouter, Router } from "expo-router";
 import { useSession } from "@/context/SessionContext";
 import { useGlobalStyles } from "@/components/GlobalStyles";
 import { IconSymbol } from "@/components/ui/IconSymbol";
-import { Text, Alert, Image } from "react-native";
 
 async function signOut(router: Router) {
 	const { error } = await supabase.auth.signOut();

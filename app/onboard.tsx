@@ -73,6 +73,11 @@ export default function Onboard() {
 			})
 		: "Select your date of birth";
 
+    const handleUsernameChange = (text: string) => {
+        if (text.length <= 25) { setUsername(text); }
+        else { alert("Username cannot be longer than 25 characters."); }
+    };
+
 	return (
 		<View style={GlobalStyles.container}>
 			<Text style={GlobalStyles.heading}>Welcome to SideQuest.</Text>
@@ -87,7 +92,8 @@ export default function Onboard() {
 					style={styles.input}
 					placeholder="Enter a username"
 					value={username}
-					onChangeText={setUsername}
+					onChangeText={handleUsernameChange}
+					maxLength={25}
 				/>
 
 				<Text style={styles.label}>Date of Birth</Text>

@@ -2,9 +2,19 @@
 
 ## Description
 
-SideQuest is an in-development mental health and social media app designed to push its users outside of their comfort zones while inspiring fun adventures.
+SideQuest is a mental health and social media app designed to push its users outside of their comfort zones while inspiring fun adventures.
 
-## Installation & Running
+## Installation & Setup
+
+### Prerequisites
+
+- NPM 9.20
+- Node 18.19.1
+- PNPM 10.9.0
+- JDK 21 LTS (21.0.6)[https://www.oracle.com/java/technologies/downloads/#jdk21-windows]
+- Android Studio 2024.3.1
+
+### Installation
 
 **Step 1:** Clone the repository [https://github.com/conmmander/sidequest](https://github.com/conmmander/sidequest)
 
@@ -16,7 +26,7 @@ SideQuest is an in-development mental health and social media app designed to pu
 
 **Step 5:** Ensure pnpm and JDK are installed properly.
 
-Run `java -version` and `pnpm -v`, you should see version numbers for both (21.0.2 and 10.6.5 or similar, respectively).
+Run `java -version` and `pnpm -v`, you should see version numbers for both.
 
 If this doesn't work, you likely need to update your PATH variables. Before doing that, quit your terminal and open a new one, that may fix it automatically. Otherwise, you may need to restart.
 
@@ -69,4 +79,48 @@ This is a lot quicker, but you need to make sure it is using a development build
 Using development build
 ```
 
+### Environment Variables
 
+The .env file can be found in the Canvas submission for this project. Simply copy the .env file into the root of the project.
+
+## Codebase Structure
+
+```
+├── android/            # Android Build Files
+├── .vscode/            # Visual Studio Config Files
+├── .github/            # GitHub Config Files
+├── ios/                # iOS Build Files
+├── assets/             # Static Files (fonts, images)
+├── utils/              # Utility Code (supabase, types)
+├── app/                # Core app pages
+│ └── (tabs)/           # Accessible pages via navigation bar
+├── components/         # Reusable UI components
+├── constants/          # Constant Files for project (like colors)
+├── context/            # Holder for app contexts (like session)
+├── hooks/              # Hooks for access to context
+├── package.json        # Project metadata and dependencies
+├── pnpm-lock.yaml      # Project metadata and dependencies
+├── README.md           # Project documentation
+├── tsconfig.json       # typescript configuration
+├── app.config.ts       # Build configuration settings
+├── .prettierrc         # Prettier configurations
+└── eslint.config.mjs   # EsLint Configuration
+```
+
+## Usage Instructions
+
+Once the app is set up, run it with `npx expo run:android`. The application should open on a simulated Android device, where you can follow the somewhat intuitive UI.
+
+## Code Documentation
+
+## Contributing
+
+To contribute to the repository, do the following steps:
+
+- Fork the repository
+- Create a new branch with `git switch -C branchname`
+- Add code to new branch
+- Add files with `git add .`
+- Commit files with `git commit -m "Commit message"`
+- Push to remote repo `git push origin branchname`
+- Open a pull request and it will be revivewed

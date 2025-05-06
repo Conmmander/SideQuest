@@ -86,25 +86,37 @@ The .env file can be found in the Canvas submission for this project. Simply cop
 ## Codebase Structure
 
 ```
-├── android/            # Android Build Files
-├── .vscode/            # Visual Studio Config Files
-├── .github/            # GitHub Config Files
-├── ios/                # iOS Build Files
-├── assets/             # Static Files (fonts, images)
-├── utils/              # Utility Code (supabase, types)
-├── app/                # Core app pages
-│ └── (tabs)/           # Accessible pages via navigation bar
-├── components/         # Reusable UI components
-├── constants/          # Constant Files for project (like colors)
-├── context/            # Holder for app contexts (like session)
-├── hooks/              # Hooks for access to context
-├── package.json        # Project metadata and dependencies
-├── pnpm-lock.yaml      # Project metadata and dependencies
-├── README.md           # Project documentation
-├── tsconfig.json       # typescript configuration
-├── app.config.ts       # Build configuration settings
-├── .prettierrc         # Prettier configurations
-└── eslint.config.mjs   # EsLint Configuration
+├── android/                # Android Build Files
+├── .vscode/                # Visual Studio Config Files
+├── .github/                # GitHub Config Files
+├── ios/                    # iOS Build Files
+├── assets/                 # Static Files (fonts, images)
+├── utils/                  # Utility Code (supabase, types)
+├── app/                    # Core app pages
+│ ├── index.tsx             # Entry point to the app
+│ ├── _layout.tsx           # Core layout for the app to provide basic back button functionality and screen layout
+│ ├── onboard.tsx           # Onboarding page show to new app users to enter username
+│ ├── tutorial.tsx          # Initial splashscreen shown to users on first login
+│ └── (tabs)/               # Accessible pages via navigation bar
+│ │ ├── archive.tsx         # Archived quests page
+│ │ ├── groups.tsx          # The groups page
+│ │ ├── home.tsx            # The home page for the app. This is the main landing.
+│ │ ├── leaderboard.tsx     # The leaderboard page
+│ │ ├── newGroup.tsx        # Page to create new groups. Accessible from groups.tsx
+│ │ ├── pageTemplate.tsx    # Template page to aid contributors in adding new pages.
+│ │ ├── profile.tsx         # Page to edit user profile data.
+│ │ └── _layout.tsx         # Core layout for the navigation bar, and safe spaces for device support
+├── components/             # Reusable UI components
+├── constants/              # Constant Files for project (like colors)
+├── context/                # Holder for app contexts (like session)
+├── hooks/                  # Hooks for access to context
+├── package.json            # Project metadata and dependencies
+├── pnpm-lock.yaml          # Project metadata and dependencies
+├── README.md               # Project documentation
+├── tsconfig.json           # typescript configuration
+├── app.config.ts           # Build configuration settings
+├── .prettierrc             # Prettier configurations
+└── eslint.config.mjs       # ESLint Configuration
 ```
 
 ## Usage Instructions
@@ -123,4 +135,4 @@ To contribute to the repository, do the following steps:
 - Add files with `git add .`
 - Commit files with `git commit -m "Commit message"`
 - Push to remote repo `git push origin branchname`
-- Open a pull request and it will be revivewed
+- Open a pull request and it will be reviewed

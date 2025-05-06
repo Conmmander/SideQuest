@@ -11,12 +11,15 @@ import { useSession } from "@/context/SessionContext";
 import { useRouter } from "expo-router";
 import { useGroups } from "@/components/groupContext";
 import { useFocusEffect } from "@react-navigation/native";
+import { useGlobalStyles } from "@/components/GlobalStyles";
 
 export default function NewGroupPage() {
 	const { session } = useSession();
 	const { createGroup } = useGroups();
 	const router = useRouter();
 	const [groupName, setGroupName] = useState("");
+
+	const GlobalStyles = useGlobalStyles();
 
 	useFocusEffect(
 		useCallback(() => {
@@ -41,16 +44,13 @@ export default function NewGroupPage() {
 	};
 
 	return (
-		<View style={styles.container}>
+		<View style={GlobalStyles.container}>
 			<TouchableOpacity
 				style={styles.cancelBar}
 				onPress={() => router.push("/(tabs)/groups")}>
 				<Text style={styles.buttonText}>Cancel</Text>
 			</TouchableOpacity>
-
-			<View style={styles.headerBorder}>
-				<Text style={styles.headerText}>Create a New Group!</Text>
-			</View>
+			<Text style={styles.headerText}>Create a New Group!</Text>
 
 			<TextInput
 				style={styles.input}
@@ -69,23 +69,13 @@ export default function NewGroupPage() {
 }
 
 const styles = StyleSheet.create({
-	container: {
-		flex: 1,
-		backgroundColor: "#505168",
-		paddingTop: 60,
-		paddingHorizontal: 15,
-	},
-
 	cancelBar: {
-		width: "110%",
+		width: "100%",
 		backgroundColor: "#FF715B",
 		paddingVertical: 15,
 		alignItems: "center",
 		justifyContent: "center",
-		position: "absolute",
-		top: 0,
-		left: 0,
-		zIndex: 2,
+		borderRadius: 10,
 	},
 
 	buttonText: {
@@ -99,15 +89,12 @@ const styles = StyleSheet.create({
 		backgroundColor: "white",
 		borderRadius: 5,
 		padding: 10,
-		marginVertical: 10,
-		elevation: 5,
 		alignItems: "center",
 	},
 
 	headerText: {
 		fontSize: 16,
-		lineHeight: 24,
-		color: "#505168",
+		color: "#ffffff",
 	},
 
 	input: {
@@ -117,14 +104,10 @@ const styles = StyleSheet.create({
 		paddingHorizontal: 16,
 		fontSize: 16,
 		color: "#000",
-		marginHorizontal: 15,
-		marginTop: 10,
 	},
 
 	createButton: {
 		backgroundColor: "#1EA896",
-		marginTop: 20,
-		marginHorizontal: 15,
 		paddingVertical: 14,
 		borderRadius: 10,
 		alignItems: "center",

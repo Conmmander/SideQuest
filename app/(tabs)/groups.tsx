@@ -70,7 +70,7 @@ export default function GroupsScreen() {
 	const { session } = useSession();
 	const { groups, loadGroups, removeGroup } = useGroups();
 	const router = useRouter();
-	const globalStyles = useGlobalStyles();
+	const GlobalStyles = useGlobalStyles();
 
 	const [groupToRemove, setGroupToRemove] = useState<number | null>(null);
 
@@ -88,7 +88,7 @@ export default function GroupsScreen() {
 	};
 
 	return (
-		<View style={globalStyles.container}>
+		<View style={GlobalStyles.container}>
 			{/* + button */}
 			<TouchableOpacity
 				style={styles.plusButton}
@@ -122,9 +122,6 @@ export default function GroupsScreen() {
 
 const styles = StyleSheet.create({
 	plusButton: {
-		position: "absolute",
-		top: 20,
-		left: 20,
 		backgroundColor: "#D9D9D9",
 		borderRadius: 10,
 		width: 40,

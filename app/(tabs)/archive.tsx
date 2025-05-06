@@ -1,5 +1,13 @@
 import React, { useEffect, useState } from "react";
-import { View, Text, FlatList, ActivityIndicator } from "react-native";
+import {
+	View,
+	Text,
+	FlatList,
+	ActivityIndicator,
+	ScrollView,
+	RefreshControl,
+	VirtualizedList,
+} from "react-native";
 import { useSession } from "@/context/SessionContext";
 import { QuestCard } from "@/components/QuestCard";
 import { supabase } from "@/utils/supabase";
@@ -18,6 +26,7 @@ export default function Archive() {
 	const GlobalStyles = useGlobalStyles();
 	const [completedQuests, setCompletedQuests] = useState<Quest[]>([]);
 	const [loading, setLoading] = useState(true);
+	const [refreshing, setRefreshing] = useState(false);
 
 	useEffect(() => {
 		if (session?.user?.id) {
@@ -64,15 +73,27 @@ export default function Archive() {
 		return (
 			<View style={GlobalStyles.container}>
 				<Text style={{ fontSize: 16, textAlign: "center" }}>
-					You haven’t completed any quests yet.
+					You haven't completed any quests yet.
 				</Text>
 			</View>
 		);
 	}
 
 	return (
-		<View style={[GlobalStyles.container, { paddingHorizontal: 16 }]}>
+		<View style={GlobalStyles.container}>
 			<FlatList
+				refreshControl={
+					<RefreshControl
+						refreshing={refreshing}
+						onRefresh={() => {
+							setRefreshing(true);
+							setTimeout(() => {
+								setRefreshing(false);
+								fetchCompletedQuests();
+							}, 1000);
+						}}
+					/>
+				}
 				data={completedQuests}
 				keyExtractor={(item) => item.id.toString() + item.date}
 				renderItem={({ item }) => (
@@ -83,7 +104,6 @@ export default function Archive() {
 						date={item.date}
 					/>
 				)}
-				contentContainerStyle={{ paddingBottom: 40 }}
 			/>
 		</View>
 	);

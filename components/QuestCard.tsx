@@ -60,8 +60,7 @@ const styles = StyleSheet.create({
 		backgroundColor: "white",
 		borderRadius: 20,
 		padding: 0,
-		paddingBottom: 20,
-		marginVertical: 30,
+		marginBottom: 30,
 		elevation: 5, // Add shadow
 	},
 	questHeaderHard: {

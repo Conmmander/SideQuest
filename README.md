@@ -125,6 +125,20 @@ Once the app is set up, run it with `npx expo run:android`. The application shou
 
 ## Code Documentation
 
+The code to this app is roughly the same in each file. There you will find:
+
+```ts
+export default function MyFunction()
+{
+    // Code here
+    return (
+        //React component
+    )
+}
+```
+
+You can also have named exports in your code, and while technically react will work without a default export, it is not recommended.
+
 ## Contributing
 
 To contribute to the repository, do the following steps:
